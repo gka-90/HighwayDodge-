@@ -10,7 +10,16 @@ def PAD_PREV    rb 1
 def PAD_PRSS    rb 1
 def PAD_RLSE    rb 1
 
-; WRAM variables for ...
+; WRAM variables for window
+
+; to represent wether the game has started, is currently started, currently ending, or over
+def GAME_STATE rb 1
+
+; WRAM variables for sprites
+def SPRITE_0 rb 1
+def SPRITE_1 rb 1
+
+
 
 def WRAM_END    rb 0
 

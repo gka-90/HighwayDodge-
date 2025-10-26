@@ -13,13 +13,32 @@ entrypoint:
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
+
+
 section "main", rom0[$0150]
 main:
     ; perform any initialization before starting the game loop
+    DisableLCD
+    call init_graphics
+    call init_player
+    EnableLCD
+    InitJoypad
 
     ; make your game loop here. You may modify this however you'd like
     ; however, you should only call halt once
-    .loop
+
+    .pre_game_loop
         halt
-        jr .loop
+        UpdateJoypad
+        ;need to make update_window
+        call update_window
+        ; cp game_state, something that indicated the game has started and start sequence is over
+        ;cp 
+        jr nz, .pre_game_loop
+
+    .game_started_loop
+        halt
+        UpdateJoypad
+        call move_player
+        jr .game_started_loop
 
