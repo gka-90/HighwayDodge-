@@ -1,4 +1,9 @@
-; Add a file header comment to all code files except hardware.inc
+;
+; @file graphics.inc
+; @author Goerge and Gideon
+; @collaborators 
+; @date 10/28/2025
+;
 if !def(GRAPHICS_INC)
 def GRAPHICS_INC equ 1
 
@@ -29,7 +34,7 @@ endm
 
 macro EnableLCD
     ; set the graphics parameters and turn back LCD on
-    ld a, LCDCF_ON | LCDCF_WIN9C00 | LCDCF_BG8800 | LCDCF_BG9800 | LCDCF_OBJ8 | LCDCF_OBJON | LCDCF_BGON
+    ld a, LCDCF_ON | LCDCF_WINON | LCDCF_WIN9C00 | LCDCF_BG8800 | LCDCF_BG9800 | LCDCF_OBJ8 | LCDCF_OBJON | LCDCF_BGON
     ld [rLCDC], a
 
 endm

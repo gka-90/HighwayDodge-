@@ -19,8 +19,6 @@ def GAME_STATE rb 1
 def SPRITE_0 rb 1
 def SPRITE_1 rb 1
 
-
-
 def WRAM_END    rb 0
 
 def WRAM_USAGE equ (WRAM_END - _RAM)

@@ -4,6 +4,7 @@
 ; @file joypad.inc
 ; @author Darren Strash and CS 240
 ; @brief constants and macros for joypad
+;
 
 if !def(JOYPAD_INC)
 def JOYPAD_INC equ 1

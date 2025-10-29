@@ -1,4 +1,9 @@
-; Add a file header comment to all code files except hardware.inc
+;
+; @file enemy.asm
+; @author Goerge and Gideon
+; @collaborators 
+; @date 10/28/2025
+;
 include "src/utils.inc"
 include "src/wram.inc"
 include "src/graphics.inc"
@@ -45,7 +50,6 @@ init_graphics:
     ld a, %11100100
     ld [rBGP], a
     ld [rOBP0], a
-    ld a, %00011011
     ld [rOBP1], a
 
     ; init graphics data
@@ -57,10 +61,10 @@ init_graphics:
     ld [rIE], a
     ei
 
-    ; place the window at the bottom of the LCD
+    ; place the window at the top of the LCD
     ld a, 7
     ld [rWX], a
-    ld a, 120
+    ld a, 0
     ld [rWY], a
 
     ; set the background position
@@ -68,31 +72,47 @@ init_graphics:
     ld [rSCX], a
     ld [rSCY], a
 
+
+    ld a, GAME_STATE_NOT_STARTED
+    ld [GAME_STATE], a
+
     ret
 
 
 update_window:
+
+   ;check if start button is being pressed
     ld a, [PAD_CURR]
     and PADF_START
-    ; if start is being pressed and game start is "not yet started", then update state to starting
+    jr nz, .check_state_for_update
 
-    
-    jr nz, .done    
-    
-    ;only update if game_state is starting (meaning the window is going down to reveal the game)
-    jr nz, .done    
+        ;if start is being pressed and game start is "not yet started", then update state to starting
+        ld a, [GAME_STATE]
+        cp GAME_STATE_NOT_STARTED
+        jr nz, .check_state_for_update
 
-    .move_down
-        ; this code runs if direction is 1 (moving down)
+        ; Start is pressed and game is NOT_STARTED, so set state to STARTING
+        ld a, GAME_STATE_STARTING
+        ld [GAME_STATE], a
+
+    .check_state_for_update:
+        ; only update if game_state is starting (meaning the window is going down to reveal the game)
+        ld a, [GAME_STATE]
+        cp GAME_STATE_STARTING
+    jr nz, .done ;if not staring, then no window movement
+
+    .move_down:
+        ; this code runs if game_state is starting (moving down)
         ld a, [rWY]
         inc a
         ld [rWY], a
 
-        ; check if we've hit the bottom
         cp 144
-        jr nz, .done 
+        jr nz, .done
+    ; if we are at the bottom (window is off-screen), then set game_state to started
+        ld a, GAME_STATE_STARTED
+        ld [GAME_STATE], a
 
-        ; if we are at the bottom, then set game_state to started
     .done
     ret
 

@@ -1,7 +1,13 @@
-; Add a file header comment to all code files except hardware.inc
+;
+; @file enemy.asm
+; @author Goerge and Gideon
+; @collaborators 
+; @date 10/28/2025
+;
 include "src/hardware.inc"
 include "src/graphics.inc"
 include "src/joypad.inc"
+include "src/utils.inc"
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
@@ -20,25 +26,26 @@ main:
     ; perform any initialization before starting the game loop
     DisableLCD
     call init_graphics
-    call init_player
     EnableLCD
     InitJoypad
-
-    ; make your game loop here. You may modify this however you'd like
-    ; however, you should only call halt once
 
     .pre_game_loop
         halt
         UpdateJoypad
-        ;need to make update_window
         call update_window
-        ; cp game_state, something that indicated the game has started and start sequence is over
-        ;cp 
+        ld a, [GAME_STATE]
+        cp GAME_STATE_STARTED
         jr nz, .pre_game_loop
 
+    call init_player
+    call init_enemy
     .game_started_loop
         halt
         UpdateJoypad
         call move_player
+        call update_enemy
         jr .game_started_loop
-
+    
+    .loop
+    halt
+    jr .loop

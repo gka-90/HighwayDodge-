@@ -2,16 +2,7 @@ include "src/utils.inc"
 include "src/wram.inc"
 
 
-; then put in player.inc file
-
-def PLAYER_SPRITE         equ _OAMRAM
-def PLAYER_START_X        equ 83
-def PLAYER_START_Y        equ 60
-def PLAYER_NEUTRAL_TILEID equ 0
-def OAMA_NO_FLAGS         equ 0
-
 section "player", rom0
-
 
 init_player:
     copy [PLAYER_SPRITE + OAMA_X], PLAYER_START_X
@@ -25,8 +16,8 @@ move_player:
 
     ld a, [PAD_CURR]
     and PADF_LEFT | PADF_RIGHT | PADF_UP | PADF_DOWN
-    cp PADF_LEFT | PADF_RIGHT | PADF_UP | PADF_DOWN
-    jp nz, .done_move
+    cp 0
+    jp z, .done_move
     ;if none are beig pressed, move to the end
 
 
