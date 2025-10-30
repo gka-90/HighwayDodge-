@@ -17,7 +17,7 @@ include "src/hardware.inc"
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-;Background Constant
+;Background and Window Constants
 def WINDOW_START_X equ 0
 def WINDOW_START_Y equ 0
 def BACKGROUND_START_X equ 30

@@ -1,6 +1,6 @@
 ;
 ; @file enemy.asm
-; @author Goerge and Gideon
+; @author George and Gideon
 ; @date 10/29/2025
 ; brief: graphics constant and functions to initialize graphics as well as to update the window
 ;

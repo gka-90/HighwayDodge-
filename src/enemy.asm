@@ -1,6 +1,6 @@
 ;
 ; @file enemy.asm
-; @author Goerge and Gideon
+; @author George and Gideon
 ; @date 10/29/2025
 ; @brief function to initialize an enemy sprite and a function to move the sprite downward constantly.
 ;
