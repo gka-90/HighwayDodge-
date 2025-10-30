@@ -5,6 +5,7 @@
 ; brief: graphics constant and functions to initialize graphics as well as to update the window
 ;
 include "src/utils.inc"
+include "src/hardware.inc"
 include "src/wram.inc"
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -60,14 +61,15 @@ init_graphics:
     ei
 
     ; place the window at the top of the LCD
-    ld a, 7
+    ld a, WINDOW_START_X
     ld [rWX], a
-    ld a, 0
+    ld a, WINDOW_START_Y
     ld [rWY], a
 
     ; set the background position
-    xor a
+    ld a, BACKGROUND_START_X
     ld [rSCX], a
+    ld a, BACKGROUND_START_Y
     ld [rSCY], a
 
     ld a, GAME_STATE_NOT_STARTED

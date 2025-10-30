@@ -17,6 +17,12 @@ include "src/hardware.inc"
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
+;Background Constant
+def WINDOW_START_X equ 0
+def WINDOW_START_Y equ 0
+def BACKGROUND_START_X equ 30
+def BACKGROUND_START_Y equ 0
+
 ; Game State Constants
 def GAME_STATE_NOT_STARTED          equ (0)
 def GAME_STATE_STARTING             equ (1)
@@ -26,25 +32,25 @@ def GAME_STATE_STARTED              equ (2)
 def PLAYER_SPRITE_0          equ _OAMRAM
 def PLAYER_START_X          equ 83
 def PLAYER_START_Y_0          equ 60
-def PLAYER_NEUTRAL_TILEID_0  equ 0
+def PLAYER_NEUTRAL_TILEID_0  equ 1
 def OAMA_NO_FLAGS           equ 0
 
 ;Player bottom half Sprite Constants
 def PLAYER_SPRITE_1           equ (_OAMRAM + 4)
 def PLAYER_START_Y_1          equ 61
-def PLAYER_NEUTRAL_TILEID_1  equ 16
+def PLAYER_NEUTRAL_TILEID_1  equ 17
 
 
 ;Enemy Sprite Constants
-def ENEMY_SPRITE_0            equ (_OAMRAM + 8)
-def ENEMY_FIXED_X           equ 100
-def ENEMY_START_Y_0           equ 0
-def ENEMY_TILEID_0           equ 1
-def ENEMY_FLAGS             equ 0
+def ENEMY_SPRITE_0           equ (_OAMRAM + 8)
+def ENEMY_FIXED_X            equ 81
+def ENEMY_START_Y_0          equ 0
+def ENEMY_TILEID_0           equ 211
+def ENEMY_FLAGS              equ 0
 
-def ENEMY_SPRITE_1            equ (_OAMRAM + 12)
-def ENEMY_START_Y_1           equ 1
-def ENEMY_TILEID_1          equ 17
+def ENEMY_SPRITE_1           equ (_OAMRAM + 12)
+def ENEMY_START_Y_1          equ 1
+def ENEMY_TILEID_1           equ 227
 
 
 ; copy \2 into \1 through (a)
