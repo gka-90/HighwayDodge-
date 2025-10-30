@@ -1,8 +1,7 @@
 ;
 ; @file enemy.asm
 ; @author Goerge and Gideon
-; @collaborators 
-; @date 10/28/2025
+; @date 10/29/2025
 ;
 include "src/utils.inc"
 include "src/wram.inc"

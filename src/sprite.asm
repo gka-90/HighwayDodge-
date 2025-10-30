@@ -5,10 +5,15 @@ include "src/wram.inc"
 section "player", rom0
 
 init_player:
-    copy [PLAYER_SPRITE + OAMA_X], PLAYER_START_X
-    copy [PLAYER_SPRITE + OAMA_Y], PLAYER_START_Y
-    copy [PLAYER_SPRITE + OAMA_TILEID], PLAYER_NEUTRAL_TILEID
-    copy [PLAYER_SPRITE + OAMA_FLAGS], OAMA_NO_FLAGS
+    copy [PLAYER_SPRITE_0 + OAMA_X], PLAYER_START_X
+    copy [PLAYER_SPRITE_0 + OAMA_Y], PLAYER_START_Y_0
+    copy [PLAYER_SPRITE_0 + OAMA_TILEID], PLAYER_NEUTRAL_TILEID_0
+    copy [PLAYER_SPRITE_0 + OAMA_FLAGS], OAMA_NO_FLAGS
+
+    copy [PLAYER_SPRITE_1 + OAMA_X], PLAYER_START_X
+    copy [PLAYER_SPRITE_1 + OAMA_Y], PLAYER_START_Y_1
+    copy [PLAYER_SPRITE_1 + OAMA_TILEID], PLAYER_NEUTRAL_TILEID_1
+    copy [PLAYER_SPRITE_1 + OAMA_FLAGS], OAMA_NO_FLAGS
 
     ret
 
@@ -18,43 +23,49 @@ move_player:
     and PADF_LEFT | PADF_RIGHT | PADF_UP | PADF_DOWN
     cp 0
     jp z, .done_move
-    ;if none are beig pressed, move to the end
+    ;if none are being pressed, move to the end
 
 
     ; Handle user holding LEFT key
     ld a, [PAD_CURR]
     bit PADB_LEFT, a
     jr nz, .done_left
-        ld a, [PLAYER_SPRITE + OAMA_X]
+        ld a, [PLAYER_SPRITE_0 + OAMA_X]
         dec a
-        ld [PLAYER_SPRITE + OAMA_X], a
+        ld [PLAYER_SPRITE_0 + OAMA_X], a
+        ld [PLAYER_SPRITE_1 + OAMA_X], a
     .done_left
 
     ; Handle user holding RIGHT key
     ld a, [PAD_CURR]
     bit PADB_RIGHT, a
     jr nz, .done_right
-        ld a, [PLAYER_SPRITE + OAMA_X]
+        ld a, [PLAYER_SPRITE_0 + OAMA_X]
         inc a
-        ld [PLAYER_SPRITE + OAMA_X], a
+        ld [PLAYER_SPRITE_0 + OAMA_X], a
+        ld [PLAYER_SPRITE_1 + OAMA_X], a
     .done_right
 
     ; Handle user holding UP key
     ld a, [PAD_CURR]
     bit PADB_UP, a
     jr nz, .done_up
-        ld a, [PLAYER_SPRITE + OAMA_Y]
+        ld a, [PLAYER_SPRITE_0 + OAMA_Y]
         dec a
-        ld [PLAYER_SPRITE + OAMA_Y], a
+        ld [PLAYER_SPRITE_0 + OAMA_Y], a
+        inc a
+        ld [PLAYER_SPRITE_1 + OAMA_Y], a
     .done_up
 
     ; Handle user holding DOWN key
     ld a, [PAD_CURR]
     bit PADB_DOWN, a
     jr nz, .done_down
-        ld a, [PLAYER_SPRITE + OAMA_Y]
+        ld a, [PLAYER_SPRITE_0 + OAMA_Y]
         inc a
-        ld [PLAYER_SPRITE + OAMA_Y], a
+        ld [PLAYER_SPRITE_0 + OAMA_Y], a
+        d
+        ld [PLAYER_SPRITE_1 + OAMA_Y], a
     .done_down
 
 .done_move

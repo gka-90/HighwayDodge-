@@ -2,7 +2,7 @@
 ; @file enemy.asm
 ; @author Goerge and Gideon
 ; @date 10/28/2025
-; @brief 
+; @brief function to initialize an enemy sprite and a function to move the sprite downward constantly.
 ;
 include "src/hardware.inc"
 include "src/utils.inc"
@@ -20,12 +20,12 @@ update_enemy:
     ld a, [ENEMY_SPRITE + OAMA_Y]
     inc a
     ld [ENEMY_SPRITE + OAMA_Y], a
+    
     cp 160
     jr nz, .done_move_enemy 
-    ld a, ENEMY_START_Y
-    ld [ENEMY_SPRITE + OAMA_Y], a
-
-.done_move_enemy
+        ld a, ENEMY_START_Y
+        ld [ENEMY_SPRITE + OAMA_Y], a
+    .done_move_enemy
     ret
 
 export init_enemy, update_enemy
