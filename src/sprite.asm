@@ -1,3 +1,10 @@
+;
+; @file enemy.asm
+; @author Goerge and Gideon
+; @date 10/29/2025
+; @brief functions to initialize our sprite and update its position based on input
+;
+
 include "src/utils.inc"
 include "src/wram.inc"
 
@@ -19,11 +26,11 @@ init_player:
 
 move_player:
 
+    ;if no direction is being pressed, move to the end
     ld a, [PAD_CURR]
     and PADF_LEFT | PADF_RIGHT | PADF_UP | PADF_DOWN
     cp 0
     jp z, .done_move
-    ;if none are being pressed, move to the end
 
 
     ; Handle user holding LEFT key
@@ -64,11 +71,11 @@ move_player:
         ld a, [PLAYER_SPRITE_0 + OAMA_Y]
         inc a
         ld [PLAYER_SPRITE_0 + OAMA_Y], a
-        d
+        inc a
         ld [PLAYER_SPRITE_1 + OAMA_Y], a
     .done_down
 
-.done_move
+    .done_move
 
     ret
 

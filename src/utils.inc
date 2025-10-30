@@ -1,4 +1,11 @@
-; Add a file header comment to all code files except hardware.inc
+;
+; @file enemy.asm
+; @author Goerge and Gideon
+; @date 10/29/2025
+; @brief contains the constant used by our game and and the following useful macros:
+;copy, DisableLCD, InitOAM, EnableLCD
+;
+
 if !def(UTILS_INC)
 def UTILS_INC equ 1
 
@@ -29,12 +36,15 @@ def PLAYER_NEUTRAL_TILEID_1  equ 16
 
 
 ;Enemy Sprite Constants
-def ENEMY_SPRITE            equ (_OAMRAM + 8)
+def ENEMY_SPRITE_0            equ (_OAMRAM + 8)
 def ENEMY_FIXED_X           equ 100
-def ENEMY_START_Y           equ 0
-def ENEMY_TILEID           equ 1
+def ENEMY_START_Y_0           equ 0
+def ENEMY_TILEID_0           equ 1
 def ENEMY_FLAGS             equ 0
 
+def ENEMY_SPRITE_1            equ (_OAMRAM + 12)
+def ENEMY_START_Y_1           equ 1
+def ENEMY_TILEID_1          equ 17
 
 
 ; copy \2 into \1 through (a)
@@ -43,6 +53,43 @@ macro copy
     ld a, \2
     ld \1, a
 endm
+
+if !def(GRAPHICS_INC)
+def GRAPHICS_INC equ 1
+
+; disable the LCD
+macro DisableLCD
+    ; wait for the vblank
+    .wait_vblank\@
+        ld a, [rLY]
+        cp a, SCRN_Y
+        jr nz, .wait_vblank\@
+
+    ; turn the LCD off
+    xor a
+    ld [rLCDC], a
+endm
+
+; clear the OAM
+macro InitOAM
+    ld c, OAM_COUNT
+    ld hl, _OAMRAM + OAMA_Y
+    ld de, sizeof_OAM_ATTRS
+    .init_oam\@
+        ld [hl], 0
+        add hl, de
+        dec c
+        jr nz, .init_oam\@
+endm
+
+macro EnableLCD
+    ; set the graphics parameters and turn the LCD on
+    ld a, LCDCF_ON | LCDCF_WINON | LCDCF_WIN9C00 | LCDCF_BG8800 | LCDCF_BG9800 | LCDCF_OBJ8 | LCDCF_OBJON | LCDCF_BGON
+    ld [rLCDC], a
+
+endm
+
+endc
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 

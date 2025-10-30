@@ -2,10 +2,10 @@
 ; @file enemy.asm
 ; @author Goerge and Gideon
 ; @collaborators 
-; @date 10/28/2025
+; @date 10/29/2025
 ;
+
 include "src/hardware.inc"
-include "src/graphics.inc"
 include "src/joypad.inc"
 include "src/utils.inc"
 
@@ -19,8 +19,6 @@ entrypoint:
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-
-
 section "main", rom0[$0150]
 main:
     ; perform any initialization before starting the game loop
@@ -29,6 +27,7 @@ main:
     EnableLCD
     InitJoypad
 
+    ;loop for as long as the start screen hasn't moved off screen
     .pre_game_loop
         halt
         UpdateJoypad
@@ -37,6 +36,7 @@ main:
         cp GAME_STATE_STARTED
         jr nz, .pre_game_loop
 
+    ;initialize sprites
     call init_player
     call init_enemy
     .game_started_loop

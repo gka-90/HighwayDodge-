@@ -2,10 +2,10 @@
 ; @file enemy.asm
 ; @author Goerge and Gideon
 ; @date 10/29/2025
+; brief: graphics constant and functions to initialize graphics as well as to update the window
 ;
 include "src/utils.inc"
 include "src/wram.inc"
-include "src/graphics.inc"
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
@@ -39,7 +39,6 @@ macro LoadGraphicsDataIntoVRAM
         jr nz, .load_tile\@
 endm
 
-
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 section "graphics", rom0
@@ -71,12 +70,10 @@ init_graphics:
     ld [rSCX], a
     ld [rSCY], a
 
-
     ld a, GAME_STATE_NOT_STARTED
     ld [GAME_STATE], a
 
     ret
-
 
 update_window:
 
