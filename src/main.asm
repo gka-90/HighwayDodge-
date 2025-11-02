@@ -44,7 +44,10 @@ main:
         UpdateJoypad
         call move_player
         call update_enemy
-        jr .game_started_loop
+        call update_graphics ;not yet created, needs to inc background position and 
+        ;eventually update what is above current background position to what is saving in ROM
+        ;to create a scrolling effect that make it look like the car is travelling upward
+        jp .game_started_loop
     
     .loop
     halt

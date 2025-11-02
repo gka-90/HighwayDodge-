@@ -105,7 +105,7 @@ update_window:
         inc a
         ld [rWY], a
 
-        cp 144
+        cp BACKGROUND_END
         jr nz, .done
     ; if we are at the bottom (window is off-screen), then set game_state to started
         ld a, GAME_STATE_STARTED
@@ -114,7 +114,13 @@ update_window:
     .done
     ret
 
-export init_graphics, update_window
+update_graphics:
+
+    ld [rSCY], a
+    inc a
+    ld [rSCY], a
+
+export init_graphics, update_window, update_graphics
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
