@@ -114,11 +114,52 @@ update_window:
     .done
     ret
 
+divide_by_16:
+    srl a
+    srl a
+    srl a
+    srl a
+ret
+
+;de is the address of the destination
+;hl is the tile we are writing
+write_to_background:
+    copy [de], a
+    inc de
+ret
+
+;de is the address of the number
+;a is the number
+write_number_to_background:
+    ld b, a
+    and a, 10
+    ld b, a
+    call write_to_background
+    sub a, b
+    call divide_by_16
+    call write_to_background
+    and a, 100
+    ld b, a
+    sub a, bc
+    call divide_by_16    
+    call write_to_background
+    ret
+
 update_graphics:
+    ld a, [GAME_TIMER]
+    inc a
+    ld [GAME_TIMER], a
 
     ld [rSCY], a
-    inc a
+    dec a
     ld [rSCY], a
+    ld a, [GAME_TIMER]
+    ld de, SCORE_DISPLAY_START
+    write_number_to_background
+
+    ;eventually update what is above current background position to what is saved in ROM to 
+    ;to create a scrolling effect that make it look like the car is travelling upward with a more different background
+    ret
 
 export init_graphics, update_window, update_graphics
 
@@ -128,4 +169,13 @@ section "graphics_data", rom0[GRAPHICS_DATA_ADDRESS_START]
 incbin "assets/tileset.chr"
 incbin "assets/background.tlm"
 incbin "assets/window.tlm"
+
+;section "more_graphics_data", rom0
+;THIRD_TILEMAP:
+;incbin "assets/third.tlm"
+
+;section "text_data", rom0
+;PLAYER_SPRITE:
+;    db "LEVEL SCORE:\0"
+
 

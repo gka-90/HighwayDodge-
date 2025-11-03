@@ -24,6 +24,9 @@ def BACKGROUND_START_X        equ 30
 def BACKGROUND_START_Y        equ 0
 def BACKGROUND_END            equ 144
 
+;
+def SCORE_DISPLAY_START equ 20
+
 ; Game State Constants
 def GAME_STATE_NOT_STARTED          equ (0)
 def GAME_STATE_STARTING             equ (1)

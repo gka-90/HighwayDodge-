@@ -7,6 +7,7 @@
 
 include "src/hardware.inc"
 include "src/utils.inc"
+include "src/wram.inc"
 
 section "enemy", rom0
 
