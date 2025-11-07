@@ -1,7 +1,7 @@
 ;
 ; @file enemy.asm
-; @author Goerge and Gideon
-; @date 10/29/2025
+; @author Goerge Gordon and Gideon Kobea
+; @date 11/06/2025
 ; @brief contains the constant used by our game and and the following useful macros:
 ;copy, DisableLCD, InitOAM, EnableLCD
 ;
