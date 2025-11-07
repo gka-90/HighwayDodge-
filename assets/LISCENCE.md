@@ -13,3 +13,19 @@ Third asset:
 Fourth asset:
 - Link: https://kenney.nl/assets/pico-8-city
 - Description: " You can use this content for personal, educational, and commercial purposes. Support by crediting 'Kenney' or 'www.kenney.nl' (this is not a requirement)"
+
+Fifth asset:
+- Link: https://piiixl.itch.io/island
+- Description: Free to use
+
+Sixth Asset:
+- Link: https://sorceressgamelab.itch.io/dungeon-dangers-and-items-pack
+- Description: Feel free to use them privately or commercially in your projects.
+
+Seventh Asset:
+- Link: https://kenney.nl/assets/new-platformer-pack
+- Description: You can use this content for personal, educational, and commercial purposes.
+
+Eight Asset:
+- Link: https://kenney.nl/assets/pico-8-platformer
+- Description: You can use this content for personal, educational, and commercial purposes.
