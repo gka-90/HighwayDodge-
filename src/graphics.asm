@@ -40,6 +40,47 @@ macro LoadGraphicsDataIntoVRAM
         jr nz, .load_tile\@
 endm
 
+macro check_collisions
+    ;load player coordinates
+    ld a, [(\1 + OAMA_X)]
+    ld b, a
+    ld a, [\1 + OAMA_Y]
+    ld c, a
+
+    ;load player coordinates
+    ld a, [\2 + OAMA_X]
+    ld d, a
+    ld a, [\2 + OAMA_Y]
+    ld e, a
+
+    ; if player right < enemy left
+    ld a, b
+    add a, 9
+    cp d
+    jr c, .no_collision\@
+
+    ; if enemy right < player left
+    ld a, d
+    add a, 9
+    cp b
+    jr c, .no_collision\@
+
+
+    ; if player bottom < enemy top
+    ld a, c
+    add a, 16
+    cp e
+    jr c, .no_collision\@
+
+    ; if enemy bottom < player top
+    ld a, e
+    add a, 16
+    cp c
+    jr c, .no_collision\@
+
+    call handle_collision
+    .no_collision\@
+    endm
 
 
 
@@ -140,6 +181,9 @@ update_window:
 
         DisableLCD        
         LoadTilemap THIRD_TILEMAP, _SCRN1
+        ld de, SCORE_DISPLAY
+        ld hl, WINDOW_DISPLAY_START
+        call write_to_window
         EnableLCD
     
     jr .done
@@ -183,48 +227,78 @@ endm
 
 
 write_score_to_window:
-    ld de, SCORE_DISPLAY
-    ld hl, WINDOW_DISPLAY_START
-    call write_to_window
-
     ld hl, WINDOW_SCORE_START
     ld a, [GAME_SCORE]
     isolate_top_digit
+    add a, 20
     ld [hl], a 
     inc hl
 
     ld a, [GAME_SCORE]
     isolate_bottom_digit
+    add a, 20
     ld [hl], a
     ret
 
+;shows endscreen tilemap after collision
+handle_collision:
+    DisableLCD
+    call clear_sprites
+    EnableLCD_NoWindow
 
+    ld a, GAME_STATE_OVER
+    ld [GAME_STATE], a
+    ret
 
 update_graphics:
+    check_collisions PLAYER_SPRITE, ENEMY_SPRITE_0
+    check_collisions PLAYER_SPRITE, ENEMY_SPRITE_1
+
     ld a, [GAME_TIMER_LOWER]
-    inc [a]
-    jr nc, .no_carry
+    inc a
+    ld [GAME_TIMER_LOWER], a
+    jr nc, .no_timer_carry
         ld a, [GAME_TIMER_UPPER]
         inc a
         ld [GAME_TIMER_UPPER], a
+    .no_timer_carry
 
-    .no_carry
 
-    ;increment the score every 200 frames
-    and 200
-    jr z, .no_score_increase
-        ld hl, GAME_SCORE
-        inc [hl]
-        call write_score_to_window
+    ld a, [GAME_TIMER_LOWER]
+    ;update the score every 5 frames
+    and 5
+    cp 0
+    jr nz, .no_score_increase
+        ld hl, WINDOW_SCORE_START
+        inc hl
+        ld a, [hl]
+        inc a
+        cp a, $5A
+        jr nz, .no_carry_first_digit
+            ld [hl], $50
+            dec hl
+            ld a, [hl]
+            inc a
+            cp a, $5A
+            jr nz, .no_carry_second_digit
+                ld a, [GAME_LEVEL]
+                inc a
+                ld [GAME_LEVEL], a
+                ld [hl], $50
+                ld hl, WINDOW_LEVEL_START
+                ld a, [hl]
+                inc a
+                ld [hl], a
+            .no_carry_second_digit
+            ld [hl], a
+        .no_carry_first_digit
+        ld [hl], a
 
     .no_score_increase:
-
         ;scroll the background
         ld a, [rSCY]
         inc a
         ld [rSCY], a
-    
-
     ret
 
 init_endscreen_graphics:
@@ -285,7 +359,7 @@ LOSE_MESSAGE:
     db "@@press@start@to@\n@try@again@\0"
 SCORE_DISPLAY:
     ;db $42, $79, $65, $00 ; <- By layout of tileset, these are actually ascii values!
-    db "scoreZ@@@levelZQ@@\0"
+    db "scoreZPP@levelZQ@@\0"
 
 export THIRD_TILEMAP, THIRD_TILEMAP_END,
 

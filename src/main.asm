@@ -38,7 +38,9 @@ main:
 
     ;initialize sprites
     call init_player
-    call init_enemy
+    call init_enemy_1
+    call init_enemy_2
+
 
     .game_started_loop
         halt
@@ -47,8 +49,8 @@ main:
         cp GAME_STATE_OVER
         jp z, .game_over_loop
             call move_player
-            call update_enemy
-            call check_collisions
+            call update_enemy_1
+            call update_enemy_2
             call update_graphics
             jp .game_started_loop
 

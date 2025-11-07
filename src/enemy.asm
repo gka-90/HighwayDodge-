@@ -11,14 +11,26 @@ include "src/wram.inc"
 
 section "enemy", rom0
 
-init_enemy:
-    copy [ENEMY_SPRITE_0 + OAMA_X], ENEMY_FIXED_X
+init_enemy_1:
+    copy [ENEMY_SPRITE_0 + OAMA_X], ENEMY_FIXED_X_0
     copy [ENEMY_SPRITE_0 + OAMA_Y], ENEMY_START_Y_0
     copy [ENEMY_SPRITE_0 + OAMA_TILEID], ENEMY_TILEID_0
     copy [ENEMY_SPRITE_0 + OAMA_FLAGS], ENEMY_FLAGS
     ret
 
-update_enemy:
+update_enemy_1:
+    ld a, [GAME_LEVEL]
+    ld b, a
+    ld a, 3
+    sub a, b
+    ld b, a
+
+    ld a, [GAME_TIMER_LOWER]
+
+    and b
+    cp 0
+    jr z, .done_move_enemy
+
     ld a, [ENEMY_SPRITE_0 + OAMA_Y]
     inc a
     ld [ENEMY_SPRITE_0 + OAMA_Y], a
@@ -30,4 +42,36 @@ update_enemy:
     .done_move_enemy
     ret
 
-export init_enemy, update_enemy
+init_enemy_2:
+    copy [ENEMY_SPRITE_1 + OAMA_X], ENEMY_FIXED_X_1
+    copy [ENEMY_SPRITE_1 + OAMA_Y], ENEMY_START_Y_1
+    copy [ENEMY_SPRITE_1 + OAMA_TILEID], ENEMY_TILEID_1
+    copy [ENEMY_SPRITE_1 + OAMA_FLAGS], ENEMY_FLAGS
+    ret
+
+update_enemy_2:
+    ld a, [GAME_LEVEL]
+    ld b, a
+    ld a, 5
+    sub a, b
+    ld b, a
+
+    ld a, [GAME_TIMER_LOWER]
+
+    and b
+    cp 0
+    jr z, .done_move_enemy
+    ld a, [ENEMY_SPRITE_1 + OAMA_Y]
+    inc a
+    ld [ENEMY_SPRITE_1 + OAMA_Y], a
+
+    cp SCORE_DISPLAY_HEIGHT
+    jr nz, .done_move_enemy
+        ld a, ENEMY_START_Y_1
+        ld [ENEMY_SPRITE_1 + OAMA_Y], a
+    .done_move_enemy
+    ret
+
+
+
+export init_enemy_1, update_enemy_1, init_enemy_2, update_enemy_2
