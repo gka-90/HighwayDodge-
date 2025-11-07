@@ -24,38 +24,43 @@ def BACKGROUND_START_X        equ 30
 def BACKGROUND_START_Y        equ 0
 def BACKGROUND_END            equ 144
 
-;
-def SCORE_DISPLAY_START equ 20
+def WINDOW_DISPLAY_START            equ ($9C41)
+def WINDOW_DISPLAY_ROW2            equ ($9C61)
+def WINDOW_SCORE_START            equ ($9C46)
+def WINDOW_LEVEL_START            equ ($9C51)
+
+def SCORE_DISPLAY_HEIGHT            equ (104)
 
 ; Game State Constants
 def GAME_STATE_NOT_STARTED          equ (0)
-def GAME_STATE_STARTING             equ (1)
-def GAME_STATE_STARTED              equ (2)
-def GAME_STATE_OVER                 equ (2)
+def GAME_STATE_STARTING_UP          equ (1)
+def GAME_STATE_STARTING_DOWN        equ (2)
+def GAME_STATE_STARTED              equ (3)
+def GAME_STATE_ENDING               equ (4)
+def GAME_STATE_OVER                 equ (5)
 
 ;Player top half Sprite Constants
 def PLAYER_SPRITE_0           equ _OAMRAM
 def PLAYER_START_X            equ 83
-def PLAYER_START_Y_0          equ 60
-def PLAYER_NEUTRAL_TILEID_0   equ 1
+def PLAYER_START_Y_0          equ 88
+def PLAYER_TILEID_0           equ 0
 def OAMA_NO_FLAGS             equ 0
 
-;Player bottom half Sprite Constants
-def PLAYER_SPRITE_1          equ (_OAMRAM + 4)
-def PLAYER_START_Y_1         equ 61
-def PLAYER_NEUTRAL_TILEID_1  equ 17
-
-
 ;Enemy Sprite Constants
-def ENEMY_SPRITE_0           equ (_OAMRAM + 8)
-def ENEMY_FIXED_X            equ 81
+def ENEMY_SPRITE_0           equ (_OAMRAM + 4)
+def ENEMY_FIXED_X            equ 83
 def ENEMY_START_Y_0          equ 0
-def ENEMY_TILEID_0           equ 211
+def ENEMY_TILEID_0           equ 2
 def ENEMY_FLAGS              equ 0
 
-def ENEMY_SPRITE_1           equ (_OAMRAM + 12)
-def ENEMY_START_Y_1          equ 1
-def ENEMY_TILEID_1           equ 227
+
+; car road boundaries
+def PLAYER_LEFT_MIN         equ 48
+def PLAYER_RIGHT_MAX        equ 116
+def PLAYER_UP_MAX           equ 15
+def PLAYER_DOWN_MAX         equ 144
+
+
 
 
 ; copy \2 into \1 through (a)
@@ -95,10 +100,36 @@ endm
 
 macro EnableLCD
     ; set the graphics parameters and turn the LCD on
-    ld a, LCDCF_ON | LCDCF_WINON | LCDCF_WIN9C00 | LCDCF_BG8800 | LCDCF_BG9800 | LCDCF_OBJ8 | LCDCF_OBJON | LCDCF_BGON
+    ld a, LCDCF_ON | LCDCF_WINON | LCDCF_WIN9C00 | LCDCF_BG8800 | LCDCF_BG9800 | LCDCF_OBJ16 | LCDCF_OBJON | LCDCF_BGON
     ld [rLCDC], a
 
 endm
+
+; A macro to load a tile map from one location (probably ROM)
+; to another (probably VRAM)
+; \1 = source address
+; \2 = destination address
+macro LoadTilemap
+    ld hl, \1
+    ld de, \2
+    ld bc, BYTES_PER_TILEMAP
+    .copy_tileid\@
+        copy [de], [hl]
+        inc hl
+        inc de
+        dec bc
+        ld a, b
+        or a, c
+        jr nz, .copy_tileid\@
+endm
+
+; enable LCD without showing window layer
+macro EnableLCD_NoWindow
+    ld a, LCDCF_ON | LCDCF_BG8800 | LCDCF_BG9800 | LCDCF_OBJ16 | LCDCF_OBJON | LCDCF_BGON
+    ld [rLCDC], a
+endm
+
+
 
 endc
 

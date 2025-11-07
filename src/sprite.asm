@@ -9,19 +9,14 @@ include "src/utils.inc"
 include "src/wram.inc"
 
 
+
 section "player", rom0
 
 init_player:
     copy [PLAYER_SPRITE_0 + OAMA_X], PLAYER_START_X
     copy [PLAYER_SPRITE_0 + OAMA_Y], PLAYER_START_Y_0
-    copy [PLAYER_SPRITE_0 + OAMA_TILEID], PLAYER_NEUTRAL_TILEID_0
+    copy [PLAYER_SPRITE_0 + OAMA_TILEID], PLAYER_TILEID_0
     copy [PLAYER_SPRITE_0 + OAMA_FLAGS], OAMA_NO_FLAGS
-
-    copy [PLAYER_SPRITE_1 + OAMA_X], PLAYER_START_X
-    copy [PLAYER_SPRITE_1 + OAMA_Y], PLAYER_START_Y_1
-    copy [PLAYER_SPRITE_1 + OAMA_TILEID], PLAYER_NEUTRAL_TILEID_1
-    copy [PLAYER_SPRITE_1 + OAMA_FLAGS], OAMA_NO_FLAGS
-
     ret
 
 move_player:
@@ -33,50 +28,117 @@ move_player:
     jp z, .done_move
 
 
-    ; Handle user holding LEFT key
+    ; Handle user holding LEFT key and check if car wants to move beyond the road
     ld a, [PAD_CURR]
     bit PADB_LEFT, a
-    jr nz, .done_left
+    jr nz, .check_right
         ld a, [PLAYER_SPRITE_0 + OAMA_X]
-        dec a
-        ld [PLAYER_SPRITE_0 + OAMA_X], a
-        ld [PLAYER_SPRITE_1 + OAMA_X], a
-    .done_left
+        cp PLAYER_LEFT_MIN
+        jr z, .check_right
+            dec a
+            ld [PLAYER_SPRITE_0 + OAMA_X], a
 
-    ; Handle user holding RIGHT key
+    .check_right
+    ; Handle user holding RIGHT key and check if car wants to move beyond the road
     ld a, [PAD_CURR]
     bit PADB_RIGHT, a
-    jr nz, .done_right
+    jr nz, .check_up
         ld a, [PLAYER_SPRITE_0 + OAMA_X]
+        cp PLAYER_RIGHT_MAX
+        jr z, .check_up
         inc a
         ld [PLAYER_SPRITE_0 + OAMA_X], a
-        ld [PLAYER_SPRITE_1 + OAMA_X], a
-    .done_right
 
-    ; Handle user holding UP key
+    .check_up
+    ; Handle user holding UP key and check if car wants to move above the screen
     ld a, [PAD_CURR]
     bit PADB_UP, a
-    jr nz, .done_up
+    jr nz, .check_down
         ld a, [PLAYER_SPRITE_0 + OAMA_Y]
-        dec a
-        ld [PLAYER_SPRITE_0 + OAMA_Y], a
-        inc a
-        ld [PLAYER_SPRITE_1 + OAMA_Y], a
-    .done_up
+        cp PLAYER_UP_MAX
+        jr z, .check_down
+            dec a
+            ld [PLAYER_SPRITE_0 + OAMA_Y], a
 
-    ; Handle user holding DOWN key
+    .check_down
+    ; Handle user holding DOWN key and check if car wants to move below the screen
     ld a, [PAD_CURR]
     bit PADB_DOWN, a
-    jr nz, .done_down
+    jr nz, .done_move
         ld a, [PLAYER_SPRITE_0 + OAMA_Y]
-        inc a
-        ld [PLAYER_SPRITE_0 + OAMA_Y], a
-        inc a
-        ld [PLAYER_SPRITE_1 + OAMA_Y], a
-    .done_down
-
+        cp PLAYER_DOWN_MAX
+        jr z, .done_move
+            inc a
+            ld [PLAYER_SPRITE_0 + OAMA_Y], a
     .done_move
 
     ret
+check_collisions:
+    ;load player coordinates
+    ld a, [PLAYER_SPRITE_0 + OAMA_X]
+    ld b, a
+    ld a, [PLAYER_SPRITE_0 + OAMA_Y]
+    ld c, a
 
-export init_player, move_player
+    ;load player coordinates
+    ld a, [ENEMY_SPRITE_0 + OAMA_X]
+    ld d, a
+    ld a, [ENEMY_SPRITE_0 + OAMA_Y]
+    ld e, a
+
+    ; if player right < enemy left
+    ld a, b
+    add a, 9
+    cp d
+    jr c, .no_collision
+
+    ; if enemy right < player left
+    ld a, d
+    add a, 9
+    cp b
+    jr c, .no_collision
+
+
+    ; if player bottom < enemy top
+    ld a, c
+    add a, 16
+    cp e
+    jr c, .no_collision
+
+    ; if enemy bottom < player top
+    ld a, e
+    add a, 16
+    cp c
+    jr c, .no_collision
+
+    call handle_collision
+    .no_collision
+    ret
+
+;shows endscreen tilemap after collision
+handle_collision:
+    DisableLCD
+    call clear_sprites
+    EnableLCD_NoWindow
+
+    ld a, GAME_STATE_OVER
+    ld [GAME_STATE], a
+    ret
+
+clear_sprites:
+    ld hl, _OAMRAM
+    ld b, 40
+    .clear_loop
+    ld [hl], 0
+    inc hl
+    ld [hl], 0
+    inc hl
+    ld [hl], 0
+    inc hl
+    ld [hl], 0
+    inc hl
+    dec b
+    jr nz, .clear_loop
+    ret
+
+export init_player, move_player, check_collisions, handle_collision,

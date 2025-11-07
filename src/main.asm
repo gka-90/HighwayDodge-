@@ -39,14 +39,38 @@ main:
     ;initialize sprites
     call init_player
     call init_enemy
+
     .game_started_loop
         halt
         UpdateJoypad
-        call move_player
-        call update_enemy
-        call update_graphics
-        jp .game_started_loop
+        ld a, [GAME_STATE]
+        cp GAME_STATE_OVER
+        jp z, .game_over_loop
+            call move_player
+            call update_enemy
+            call check_collisions
+            call update_graphics
+            jp .game_started_loop
 
-    .loop
+
+    ;press start to restart game
+    .game_over_loop
     halt
-    jr .loop
+    UpdateJoypad
+    ld a, [PAD_CURR]
+    bit PADB_START, a
+    jr z, .game_over_loop
+        call restart_game
+        jp .pre_game_loop
+
+
+
+; clears the lcd and restart the game
+restart_game:
+    DisableLCD
+    call init_endscreen_graphics
+    EnableLCD
+
+    ld a, GAME_STATE_NOT_STARTED
+    ld [GAME_STATE], a
+    ret

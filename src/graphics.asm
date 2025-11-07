@@ -1,7 +1,7 @@
 ;
-; @file enemy.asm
+; @file graphics.asm
 ; @author George and Gideon
-; @date 10/29/2025
+; @date 11/6/2025
 ; brief: graphics constant and functions to initialize graphics as well as to update the window
 ;
 include "src/utils.inc"
@@ -40,11 +40,31 @@ macro LoadGraphicsDataIntoVRAM
         jr nz, .load_tile\@
 endm
 
+
+
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 section "graphics", rom0
 
+write_to_window:
+    .loop
+        ld a, [de]
+        cp 0
+        jp z, .done
+        cp "\n"
+        jp nz, .continue
+            ld hl, WINDOW_DISPLAY_ROW2
+        .continue
+        copy [hl], [de]
+        inc hl
+        inc de
+        jr .loop
+    .done
+    ret
+
 init_graphics:
+
     ; init the palettes
     ld a, %11100100
     ld [rBGP], a
@@ -78,90 +98,175 @@ init_graphics:
     ret
 
 update_window:
-
-   ;check if start button is being pressed
+    ; Check if start is pressed to begin the animation
     ld a, [PAD_CURR]
     and PADF_START
     jr nz, .check_state_for_update
 
-        ;if start is being pressed and game start is "not yet started", then update state to starting
         ld a, [GAME_STATE]
         cp GAME_STATE_NOT_STARTED
         jr nz, .check_state_for_update
 
-        ; Start is pressed and game is NOT_STARTED, so set state to STARTING
-        ld a, GAME_STATE_STARTING
+        ld a, GAME_STATE_STARTING_DOWN
         ld [GAME_STATE], a
+        jr .done
 
     .check_state_for_update:
-        ; only update if game_state is starting (meaning the window is going down to reveal the game)
         ld a, [GAME_STATE]
-        cp GAME_STATE_STARTING
-    jr nz, .done ;if not staring, then no window movement
+        ; Check if the window is currently moving down
+        cp GAME_STATE_STARTING_DOWN
+        jr z, .move_down
+
+        ;check if we are in scrolling up state
+        cp GAME_STATE_STARTING_UP
+        jr z, .scroll_up
+
+        ;if in any other state, do nothing
+    jr .done
 
     .move_down:
-        ; this code runs if game_state is starting (moving down)
+        ;this code runs if game_state is STARTING_DOWN
         ld a, [rWY]
         inc a
         ld [rWY], a
-
         cp BACKGROUND_END
-        jr nz, .done
-    ; if we are at the bottom (window is off-screen), then set game_state to started
-        ld a, GAME_STATE_STARTED
+
+    jr nz, .done
+
+        ;the window has reached the bottom
+        ld a, GAME_STATE_STARTING_UP
         ld [GAME_STATE], a
 
-    .done
+
+        DisableLCD        
+        LoadTilemap THIRD_TILEMAP, _SCRN1
+        EnableLCD
+    
+    jr .done
+
+    .scroll_up:
+        ; Load the current window position into 'a'
+        ld a, [rWY]
+
+        ; Compare it with the final target height
+        cp SCORE_DISPLAY_HEIGHT
+        
+        ; If they are equal, the animation is finished.
+        jr nz, .keep_scrolling
+            ; This code only runs when rWY == SCORE_DISPLAY_HEIGHT
+            ld a, GAME_STATE_STARTED
+            ld [GAME_STATE], a
+            jr .done
+
+        .keep_scrolling:
+            ; If we are still scrolling, decrement the position in 'a'
+            dec a
+            ; And write it back to the hardware register
+            ld [rWY], a
+
+.done:
     ret
 
-divide_by_16:
+macro isolate_top_digit
+    and $F0
     srl a
     srl a
     srl a
     srl a
-ret
+endm
 
-;de is the address of the destination
-;hl is the tile we are writing
-write_to_background:
-    copy [de], a
-    inc de
-ret
+macro isolate_bottom_digit
+    and $0F
+endm
 
-;de is the address of the number
-;a is the number
-write_number_to_background:
-    ld b, a
-    and a, 10
-    ld b, a
-    call write_to_background
-    sub a, b
-    call divide_by_16
-    call write_to_background
-    and a, 100
-    ld b, a
-    sub a, bc
-    call divide_by_16    
-    call write_to_background
+
+
+
+write_score_to_window:
+    ld de, SCORE_DISPLAY
+    ld hl, WINDOW_DISPLAY_START
+    call write_to_window
+
+    ld hl, WINDOW_SCORE_START
+    ld a, [GAME_SCORE]
+    isolate_top_digit
+    ld [hl], a 
+    inc hl
+
+    ld a, [GAME_SCORE]
+    isolate_bottom_digit
+    ld [hl], a
     ret
+
+
 
 update_graphics:
-    ld a, [GAME_TIMER]
-    inc a
-    ld [GAME_TIMER], a
+    ld a, [GAME_TIMER_LOWER]
+    inc [a]
+    jr nc, .no_carry
+        ld a, [GAME_TIMER_UPPER]
+        inc a
+        ld [GAME_TIMER_UPPER], a
 
-    ld [rSCY], a
-    dec a
-    ld [rSCY], a
-    ld a, [GAME_TIMER]
-    ld de, SCORE_DISPLAY_START
-    write_number_to_background
+    .no_carry
 
-    ;eventually update what is above current background position to what is saved in ROM to 
-    ;to create a scrolling effect that make it look like the car is travelling upward with a more different background
+    ;increment the score every 200 frames
+    and 200
+    jr z, .no_score_increase
+        ld hl, GAME_SCORE
+        inc [hl]
+        call write_score_to_window
+
+    .no_score_increase:
+
+        ;scroll the background
+        ld a, [rSCY]
+        inc a
+        ld [rSCY], a
+    
+
     ret
 
-export init_graphics, update_window, update_graphics
+init_endscreen_graphics:
+    ; init the palettes
+    ld a, %11100100
+    ld [rBGP], a
+    ld [rOBP0], a
+    ld [rOBP1], a
+
+    ; init graphics data
+    InitOAM
+    LoadGraphicsDataIntoVRAM
+
+    LoadTilemap THIRD_TILEMAP, _SCRN1
+
+    ld de, LOSE_MESSAGE
+    ld hl, WINDOW_DISPLAY_START
+    call write_to_window
+
+    ; enable the vblank interrupt
+    ld a, IEF_VBLANK
+    ld [rIE], a
+    ei
+
+    ; place the window at the top of the LCD
+    ld a, WINDOW_START_X
+    ld [rWX], a
+    ld a, WINDOW_START_Y
+    ld [rWY], a
+
+    ; set the background position
+    ld a, BACKGROUND_START_X
+    ld [rSCX], a
+    ld a, BACKGROUND_START_Y
+    ld [rSCY], a
+
+    ld a, GAME_STATE_NOT_STARTED
+    ld [GAME_STATE], a
+
+    ret
+
+export init_graphics, update_window, update_graphics, init_endscreen_graphics
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
@@ -170,12 +275,17 @@ incbin "assets/tileset.chr"
 incbin "assets/background.tlm"
 incbin "assets/window.tlm"
 
-;section "more_graphics_data", rom0
-;THIRD_TILEMAP:
-;incbin "assets/third.tlm"
+SECTION "more_graphics_data", ROM0
+THIRD_TILEMAP:
+    incbin "assets/endscreen.tlm"
+THIRD_TILEMAP_END:
 
-;section "text_data", rom0
-;PLAYER_SPRITE:
-;    db "LEVEL SCORE:\0"
+section "text_data", rom0
+LOSE_MESSAGE:
+    db "@@press@start@to@\n@try@again@\0"
+SCORE_DISPLAY:
+    ;db $42, $79, $65, $00 ; <- By layout of tileset, these are actually ascii values!
+    db "scoreZ@@@levelZQ@@\0"
 
+export THIRD_TILEMAP, THIRD_TILEMAP_END,
 
