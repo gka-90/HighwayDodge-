@@ -1,8 +1,8 @@
 ;
 ; @file enemy.asm
-; @author Goerge and Gideon
+; @author Goerge Gordon and Gideon Kobea
 ; @collaborators 
-; @date 10/29/2025
+; @date 11/06/2025
 ;
 
 include "src/hardware.inc"
