@@ -1,6 +1,6 @@
 ;
 ; @file graphics.asm
-; @author George and Gideon
+; @author George Gordon and Gideon Kobea
 ; @date 11/6/2025
 ; brief: graphics constant and functions to initialize graphics as well as to update the window
 ;
