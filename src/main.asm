@@ -1,7 +1,7 @@
 ;
 ; @file enemy.asm
 ; @author Goerge Gordon and Gideon Kobea
-; @collaborators 
+; @collaborators
 ; @date 11/06/2025
 ;
 
@@ -26,6 +26,11 @@ main:
     call init_graphics
     EnableLCD
     InitJoypad
+
+    ;init sound
+    copy [rNR52], AUDENA_ON
+    copy [rNR50], $77
+    copy [rNR51], $FF
 
     ;loop for as long as the start screen hasn't moved off screen
     .pre_game_loop

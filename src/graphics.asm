@@ -78,7 +78,13 @@ macro check_collisions
     cp c
     jr c, .no_collision\@
 
+        copy [rNR10], $4E
+        copy [rNR11], $80
+        copy [rNR12], $F0
+        copy [rNR13], $E1
+        copy [rNR14], $87
     call handle_collision
+
     .no_collision\@
     endm
 
@@ -105,7 +111,6 @@ write_to_window:
     ret
 
 init_graphics:
-
     ; init the palettes
     ld a, %11100100
     ld [rBGP], a
@@ -179,13 +184,13 @@ update_window:
         ld [GAME_STATE], a
 
 
-        DisableLCD        
+        DisableLCD
         LoadTilemap THIRD_TILEMAP, _SCRN1
         ld de, SCORE_DISPLAY
         ld hl, WINDOW_DISPLAY_START
         call write_to_window
         EnableLCD
-    
+
     jr .done
 
     .scroll_up:
@@ -194,7 +199,7 @@ update_window:
 
         ; Compare it with the final target height
         cp SCORE_DISPLAY_HEIGHT
-        
+
         ; If they are equal, the animation is finished.
         jr nz, .keep_scrolling
             ; This code only runs when rWY == SCORE_DISPLAY_HEIGHT
@@ -211,7 +216,7 @@ update_window:
 .done:
     ret
 
-macro isolate_top_digit
+macro IsolateTopDigit
     and $F0
     srl a
     srl a
@@ -219,23 +224,21 @@ macro isolate_top_digit
     srl a
 endm
 
-macro isolate_bottom_digit
-    and $0F
+macro IsolateBottomDigit
+    and $0F ; i have to change this as a tile
 endm
 
 
-
-
 write_score_to_window:
-    ld hl, WINDOW_SCORE_START
+    ld hl, WINDOW_TIMER_START
     ld a, [GAME_SCORE]
-    isolate_top_digit
+    IsolateTopDigit
     add a, 20
-    ld [hl], a 
+    ld [hl], a
     inc hl
 
     ld a, [GAME_SCORE]
-    isolate_bottom_digit
+    IsolateBottomDigit
     add a, 20
     ld [hl], a
     ret
@@ -263,13 +266,12 @@ update_graphics:
         ld [GAME_TIMER_UPPER], a
     .no_timer_carry
 
-
     ld a, [GAME_TIMER_LOWER]
     ;update the score every 5 frames
     and 5
     cp 0
     jr nz, .no_score_increase
-        ld hl, WINDOW_SCORE_START
+        ld hl, WINDOW_TIMER_START
         inc hl
         ld a, [hl]
         inc a
@@ -358,8 +360,6 @@ section "text_data", rom0
 LOSE_MESSAGE:
     db "@@press@start@to@\n@try@again@\0"
 SCORE_DISPLAY:
-    ;db $42, $79, $65, $00 ; <- By layout of tileset, these are actually ascii values!
     db "scoreZPP@levelZQ@@\0"
 
 export THIRD_TILEMAP, THIRD_TILEMAP_END,
-

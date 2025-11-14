@@ -1,6 +1,6 @@
 ;
 ; @file enemy.asm
-; @author Goerge Gordon and Gideon Kobea
+; @author George Gordon and Gideon Kobea
 ; @date 11/06/2025
 ; @brief contains the constant used by our game and and the following useful macros:
 ;copy, DisableLCD, InitOAM, EnableLCD
@@ -18,18 +18,18 @@ include "src/hardware.inc"
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 ;Background and Window Constants
-def WINDOW_START_X            equ 0
-def WINDOW_START_Y            equ 0
-def BACKGROUND_START_X        equ 30
-def BACKGROUND_START_Y        equ 0
-def BACKGROUND_END            equ 144
+def WINDOW_START_X                  equ 0
+def WINDOW_START_Y                  equ 0
+def BACKGROUND_START_X              equ 30
+def BACKGROUND_START_Y              equ 0
+def BACKGROUND_END                  equ 144
 
 def WINDOW_DISPLAY_START            equ ($9C41)
-def WINDOW_DISPLAY_ROW2            equ ($9C61)
-def WINDOW_SCORE_START            equ ($9C47)
-def WINDOW_LEVEL_START            equ ($9C50)
+def WINDOW_DISPLAY_ROW2             equ ($9C61)
+def WINDOW_TIMER_START              equ ($9C46)
+def WINDOW_LEVEL_START              equ ($9C50)
 
-def SCORE_DISPLAY_HEIGHT            equ (104)
+def SCORE_DISPLAY_HEIGHT            equ (120)
 
 ; Game State Constants
 def GAME_STATE_NOT_STARTED          equ (0)
@@ -40,30 +40,30 @@ def GAME_STATE_ENDING               equ (4)
 def GAME_STATE_OVER                 equ (5)
 
 ;Player Sprite Constants
-def PLAYER_SPRITE          equ _OAMRAM
-def PLAYER_START_X            equ 83
-def PLAYER_START_Y         equ 88
-def PLAYER_TILEID_0           equ 0
-def OAMA_NO_FLAGS             equ 0
+def PLAYER_SPRITE                   equ _OAMRAM
+def PLAYER_START_X                  equ 83
+def PLAYER_START_Y                  equ 88
+def PLAYER_TILEID_0                 equ 0
+def OAMA_NO_FLAGS                   equ 0
 
 ;Enemy Sprite Constants
-def ENEMY_SPRITE_0           equ (_OAMRAM + 4)
-def ENEMY_FIXED_X_0          equ 83
-def ENEMY_START_Y_0          equ 0
-def ENEMY_TILEID_0           equ 2
-def ENEMY_FLAGS              equ 0
+def ENEMY_SPRITE_0                  equ (_OAMRAM + 4)
+def ENEMY_FIXED_X_0                 equ 83
+def ENEMY_START_Y_0                 equ 0
+def ENEMY_TILEID_0                  equ 2
+def ENEMY_FLAGS                     equ 0
 
-def ENEMY_SPRITE_1           equ (_OAMRAM + 8)
-def ENEMY_FIXED_X_1          equ 59
-def ENEMY_START_Y_1          equ 0
-def ENEMY_TILEID_1          equ 1
+def ENEMY_SPRITE_1                  equ (_OAMRAM + 8)
+def ENEMY_FIXED_X_1                 equ 59
+def ENEMY_START_Y_1                 equ 0
+def ENEMY_TILEID_1                  equ 1
 
 
 ; car road boundaries
-def PLAYER_LEFT_MIN         equ 48
-def PLAYER_RIGHT_MAX        equ 116
-def PLAYER_UP_MAX           equ 15
-def PLAYER_DOWN_MAX         equ 144
+def PLAYER_LEFT_MIN                 equ 48
+def PLAYER_RIGHT_MAX                equ 116
+def PLAYER_UP_MAX                   equ 15
+def PLAYER_DOWN_MAX                 equ 120
 
 
 
@@ -141,4 +141,3 @@ endc
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 endc
-

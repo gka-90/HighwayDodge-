@@ -2,3 +2,4 @@
 *.gb
 *.map
 *.sym
+.DS_Store
