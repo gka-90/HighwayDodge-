@@ -15,7 +15,7 @@ include "src/wram.inc"
 
 section "collision", rom0
 
-macro check_collisions
+macro CheckCollisions
     ;load player coordinates
     ld a, [(\1 + OAMA_X)]
     ld b, a
@@ -58,7 +58,7 @@ macro check_collisions
         copy [rNR12], $F0
         copy [rNR13], $E1
         copy [rNR14], $87
-        
+
         call handle_collision
 
     .no_collision\@
