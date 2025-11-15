@@ -7,6 +7,7 @@
 
 include "src/utils.inc"
 include "src/wram.inc"
+include "src/wram.inc"
 
 
 

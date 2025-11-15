@@ -8,6 +8,7 @@
 include "src/hardware.inc"
 include "src/joypad.inc"
 include "src/utils.inc"
+include "src/enemies_macro.inc"
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
@@ -43,8 +44,8 @@ main:
 
     ;initialize sprites
     call init_player
-    call init_enemy_1
-    call init_enemy_2
+    InitEnemy ENEMY_SPRITE_0, ENEMY_FIXED_X_0, ENEMY_START_Y_0, ENEMY_TILEID_0
+    InitEnemy ENEMY_SPRITE_1, ENEMY_FIXED_X_1, ENEMY_START_Y_1, ENEMY_TILEID_1
 
 
     .game_started_loop
@@ -54,8 +55,8 @@ main:
         cp GAME_STATE_OVER
         jp z, .game_over_loop
             call move_player
-            call update_enemy_1
-            call update_enemy_2
+            UpdateEnemy ENEMY_SPRITE_0, ENEMY_START_Y_0, 3
+            UpdateEnemy ENEMY_SPRITE_1, ENEMY_START_Y_1, 5
             call update_graphics
             jp .game_started_loop
 

@@ -58,7 +58,10 @@ def ENEMY_FIXED_X_1                 equ 59
 def ENEMY_START_Y_1                 equ 0
 def ENEMY_TILEID_1                  equ 1
 
-
+def ENEMY_SPRITE_2                  equ (_OAMRAM + 12)
+def ENEMY_FIXED_X_2                 equ 106
+def ENEMY_START_Y_2                 equ 0
+def ENEMY_TILEID_2                  equ 2
 ; car road boundaries
 def PLAYER_LEFT_MIN                 equ 48
 def PLAYER_RIGHT_MAX                equ 116

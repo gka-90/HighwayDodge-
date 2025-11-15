@@ -11,14 +11,14 @@ include "src/wram.inc"
 
 section "enemy", rom0
 
-init_enemy_1:
+init_enemy_0:
     copy [ENEMY_SPRITE_0 + OAMA_X], ENEMY_FIXED_X_0
     copy [ENEMY_SPRITE_0 + OAMA_Y], ENEMY_START_Y_0
     copy [ENEMY_SPRITE_0 + OAMA_TILEID], ENEMY_TILEID_0
     copy [ENEMY_SPRITE_0 + OAMA_FLAGS], ENEMY_FLAGS
     ret
 
-update_enemy_1:
+update_enemy_0:
     ld a, [GAME_LEVEL]
     ld b, a
     ld a, 3
@@ -42,14 +42,14 @@ update_enemy_1:
     .done_move_enemy
     ret
 
-init_enemy_2:
+init_enemy_1:
     copy [ENEMY_SPRITE_1 + OAMA_X], ENEMY_FIXED_X_1
     copy [ENEMY_SPRITE_1 + OAMA_Y], ENEMY_START_Y_1
     copy [ENEMY_SPRITE_1 + OAMA_TILEID], ENEMY_TILEID_1
     copy [ENEMY_SPRITE_1 + OAMA_FLAGS], ENEMY_FLAGS
     ret
 
-update_enemy_2:
+update_enemy_1:
     ld a, [GAME_LEVEL]
     ld b, a
     ld a, 5
@@ -73,5 +73,4 @@ update_enemy_2:
     ret
 
 
-
-export init_enemy_1, update_enemy_1, init_enemy_2, update_enemy_2
+export init_enemy_0, update_enemy_0, init_enemy_2, update_enemy_2

@@ -7,6 +7,8 @@
 include "src/utils.inc"
 include "src/hardware.inc"
 include "src/wram.inc"
+include "src/collision.inc"
+
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
@@ -39,56 +41,6 @@ macro LoadGraphicsDataIntoVRAM
         cp a, high(GRAPHICS_DATA_ADDRESS_END)
         jr nz, .load_tile\@
 endm
-
-macro check_collisions
-    ;load player coordinates
-    ld a, [(\1 + OAMA_X)]
-    ld b, a
-    ld a, [\1 + OAMA_Y]
-    ld c, a
-
-    ;load player coordinates
-    ld a, [\2 + OAMA_X]
-    ld d, a
-    ld a, [\2 + OAMA_Y]
-    ld e, a
-
-    ; if player right < enemy left
-    ld a, b
-    add a, 9
-    cp d
-    jr c, .no_collision\@
-
-    ; if enemy right < player left
-    ld a, d
-    add a, 9
-    cp b
-    jr c, .no_collision\@
-
-
-    ; if player bottom < enemy top
-    ld a, c
-    add a, 16
-    cp e
-    jr c, .no_collision\@
-
-    ; if enemy bottom < player top
-    ld a, e
-    add a, 16
-    cp c
-    jr c, .no_collision\@
-
-        copy [rNR10], $4E
-        copy [rNR11], $80
-        copy [rNR12], $F0
-        copy [rNR13], $E1
-        copy [rNR14], $87
-    call handle_collision
-
-    .no_collision\@
-    endm
-
-
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
@@ -243,16 +195,6 @@ write_score_to_window:
     ld [hl], a
     ret
 
-;shows endscreen tilemap after collision
-handle_collision:
-    DisableLCD
-    call clear_sprites
-    EnableLCD_NoWindow
-
-    ld a, GAME_STATE_OVER
-    ld [GAME_STATE], a
-    ret
-
 update_graphics:
     check_collisions PLAYER_SPRITE, ENEMY_SPRITE_0
     check_collisions PLAYER_SPRITE, ENEMY_SPRITE_1
@@ -303,46 +245,8 @@ update_graphics:
         ld [rSCY], a
     ret
 
-init_endscreen_graphics:
-    ; init the palettes
-    ld a, %11100100
-    ld [rBGP], a
-    ld [rOBP0], a
-    ld [rOBP1], a
 
-    ; init graphics data
-    InitOAM
-    LoadGraphicsDataIntoVRAM
-
-    LoadTilemap THIRD_TILEMAP, _SCRN1
-
-    ld de, LOSE_MESSAGE
-    ld hl, WINDOW_DISPLAY_START
-    call write_to_window
-
-    ; enable the vblank interrupt
-    ld a, IEF_VBLANK
-    ld [rIE], a
-    ei
-
-    ; place the window at the top of the LCD
-    ld a, WINDOW_START_X
-    ld [rWX], a
-    ld a, WINDOW_START_Y
-    ld [rWY], a
-
-    ; set the background position
-    ld a, BACKGROUND_START_X
-    ld [rSCX], a
-    ld a, BACKGROUND_START_Y
-    ld [rSCY], a
-
-    ld a, GAME_STATE_NOT_STARTED
-    ld [GAME_STATE], a
-
-    ret
-
-export init_graphics, update_window, update_graphics, init_endscreen_graphics
+export init_graphics, update_window, update_graphics, init_endscreen_graphics, write_to_window
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
@@ -362,4 +266,4 @@ LOSE_MESSAGE:
 SCORE_DISPLAY:
     db "scoreZPP@levelZQ@@\0"
 
-export THIRD_TILEMAP, THIRD_TILEMAP_END,
+export THIRD_TILEMAP, THIRD_TILEMAP_END, LOSE_MESSAGE
