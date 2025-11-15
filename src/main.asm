@@ -8,7 +8,8 @@
 include "src/hardware.inc"
 include "src/joypad.inc"
 include "src/utils.inc"
-include "src/enemies_macro.inc"
+include "src/enemies.inc"
+
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
@@ -44,9 +45,8 @@ main:
 
     ;initialize sprites
     call init_player
-    InitEnemy ENEMY_SPRITE_0, ENEMY_FIXED_X_0, ENEMY_START_Y_0, ENEMY_TILEID_0
-    InitEnemy ENEMY_SPRITE_1, ENEMY_FIXED_X_1, ENEMY_START_Y_1, ENEMY_TILEID_1
-
+    InitEnemy   ENEMY_SPRITE_0, ENEMY_FIXED_X_0, ENEMY_START_Y_0, ENEMY_TILEID_0
+    InitEnemy   ENEMY_SPRITE_1, ENEMY_FIXED_X_1, ENEMY_START_Y_1, ENEMY_TILEID_1
 
     .game_started_loop
         halt

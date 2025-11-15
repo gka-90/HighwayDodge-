@@ -1,6 +1,6 @@
 
 # when creating new .asm files add them to the following list
-SOURCES = src/graphics.asm src/main.asm src/sprite.asm src/enemy.asm src/endscreen.asm
+SOURCES = src/graphics.asm src/main.asm src/player.asm src/endscreen.asm
 OBJECTS = $(patsubst src/%.asm,build/%.o,$(SOURCES))
 
 .PHONY: all clean

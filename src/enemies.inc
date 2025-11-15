@@ -1,3 +1,57 @@
+include "src/utils.inc"
+include "src/hardware.inc"
+include "src/wram.inc"
+
+if !DEF(ENEMIES_INC)
+def ENEMIES_INC equ 1
+
+
+macro InitEnemy
+    copy [(\1 + OAMA_X)], \2
+    copy [(\1 + OAMA_Y)], \3
+    copy [(\1 + OAMA_TILEID)], \4
+    copy [(\1 + OAMA_FLAGS)], ENEMY_FLAGS
+endm
+
+
+macro UpdateEnemy
+    ; speed depends on GAME_LEVEL
+    ld a, [GAME_LEVEL]
+    ld b, a
+    ld a, \3
+    sub a, b
+    ld b, a
+
+    ; movement timing controlled by GAME_TIMER_LOWER
+    ld a, [GAME_TIMER_LOWER]
+    and b
+    cp 0
+    jr z, .done_move\@
+
+        ; move enemy down 1 pixel
+        ld a, [(\1 + OAMA_Y)]
+        inc a
+        ld [(\1 + OAMA_Y)], a
+
+        ; check if enemy went off screen
+        cp SCORE_DISPLAY_HEIGHT
+        jr nz, .done_move\@
+
+            ld a, \2
+            ld [(\1 + OAMA_Y)], a
+
+.done_move\@
+endm
+
+
+endc
+
+
+
+
+
+
+/**
 ;
 ; @file enemy.asm
 ; @author George Gordon and Gideon Kobea
@@ -73,4 +127,5 @@ update_enemy_1:
     ret
 
 
-export init_enemy_0, update_enemy_0, init_enemy_2, update_enemy_2
+export init_enemy_0, update_enemy_0, init_enemy_1, update_enemy_1
+*/

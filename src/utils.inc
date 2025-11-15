@@ -6,10 +6,8 @@
 ;copy, DisableLCD, InitOAM, EnableLCD
 ;
 
-if !def(UTILS_INC)
-def UTILS_INC equ 1
-
-
+if !def(UTILS_RGBINC)
+def UTILS_RGBINC equ 1
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
@@ -70,7 +68,6 @@ def PLAYER_DOWN_MAX                 equ 120
 
 
 
-
 ; copy \2 into \1 through (a)
 ; example: copy [$FF84], 10
 macro copy
@@ -113,10 +110,7 @@ macro EnableLCD
 
 endm
 
-; A macro to load a tile map from one location (probably ROM)
-; to another (probably VRAM)
-; \1 = source address
-; \2 = destination address
+
 macro LoadTilemap
     ld hl, \1
     ld de, \2
