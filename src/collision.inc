@@ -2,7 +2,7 @@
 ; @file collision.asm
 ; @author Goerge Gordon and Gideon Kobea
 ; @date 11/14/2025
-; @brief detects collisions
+; @brief detects and handles collisions
 if !def(COLLISION_INC)
 def COLLISION_INC equ 1
 
@@ -10,8 +10,6 @@ def COLLISION_INC equ 1
 include "src/utils.inc"
 include "src/hardware.inc"
 include "src/wram.inc"
-
-
 
 section "collision", rom0
 

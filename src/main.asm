@@ -45,8 +45,9 @@ main:
 
     ;initialize sprites
     call init_player
-    InitEnemy   ENEMY_SPRITE_0, ENEMY_FIXED_X_0, ENEMY_START_Y_0, ENEMY_TILEID_0
-    InitEnemy   ENEMY_SPRITE_1, ENEMY_FIXED_X_1, ENEMY_START_Y_1, ENEMY_TILEID_1
+    InitEnemyRandom ENEMY_SPRITE_0, ENEMY_FIXED_X_0, ENEMY_START_Y_0, ENEMY_TILEID_0
+    InitEnemyFixedRandomStart ENEMY_SPRITE_1, ENEMY_FIXED_X_1, ENEMY_START_Y_1, ENEMY_TILEID_1
+
 
     .game_started_loop
         halt
@@ -55,8 +56,9 @@ main:
         cp GAME_STATE_OVER
         jp z, .game_over_loop
             call move_player
-            UpdateEnemy ENEMY_SPRITE_0, ENEMY_START_Y_0, 3
-            UpdateEnemy ENEMY_SPRITE_1, ENEMY_START_Y_1, 5
+            UpdateEnemyRandom ENEMY_SPRITE_0, ENEMY_START_Y_0, 3
+            UpdateEnemyFixed  ENEMY_SPRITE_1, ENEMY_START_Y_1, 5, ENEMY_FIXED_X_1
+
             call update_graphics
             jp .game_started_loop
 

@@ -9,7 +9,7 @@ include "src/hardware.inc"
 include "src/wram.inc"
 include "src/collision.inc"
 include "src/graphics.inc"
-
+include "src/enemies.inc"
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 section "vblank_interrupt", rom0[$0040]
