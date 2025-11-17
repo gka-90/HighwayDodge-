@@ -65,6 +65,9 @@ macro CheckCollisions
 
 ;shows endscreen tilemap after collision
 handle_collision:
+    ld a, 8
+    ld [PLAYER_FLASH_TIMER], a
+
     DisableLCD
     call clear_sprites
     EnableLCD_NoWindow
@@ -72,6 +75,5 @@ handle_collision:
     ld a, GAME_STATE_OVER
     ld [GAME_STATE], a
     ret
-
 
 endc

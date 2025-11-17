@@ -51,7 +51,7 @@ def PLAYER_RIGHT_MAX                equ 116
 def PLAYER_UP_MAX                   equ 15
 def PLAYER_DOWN_MAX                 equ 120
 
-
+def PLAYER_FLASH_TIMER equ 1
 
 ; copy \2 into \1 through (a)
 ; example: copy [$FF84], 10
@@ -116,6 +116,31 @@ macro EnableLCD_NoWindow
     ld [rLCDC], a
 endm
 
+macro PlayerFlashEffect
+    ; if timer is 0 then ensure normal palette and exit
+    ld a, [PLAYER_FLASH_TIMER]
+    cp 0
+    jr z, .flash_done\@
+
+    ; decrement timer
+    dec a
+    ld [PLAYER_FLASH_TIMER], a
+
+    ; decide palette using lowest bit
+    and %00000001
+    jr nz, .flash_on\@
+
+    .flash_off\@
+    ld a, %11100100
+    ld [rOBP0], a
+    jr .flash_done\@
+
+    .flash_on\@
+    ld a, %00011011
+    ld [rOBP0], a
+
+.flash_done\@
+endm
 
 
 endc

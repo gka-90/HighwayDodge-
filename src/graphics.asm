@@ -122,6 +122,7 @@ write_score_to_window:
     ret
 */
 update_graphics:
+
     CheckCollisions PLAYER_SPRITE, ENEMY_SPRITE_0
     CheckCollisions PLAYER_SPRITE, ENEMY_SPRITE_1
 
