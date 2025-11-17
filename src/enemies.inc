@@ -15,18 +15,18 @@ def ENEMIES_INC equ 1
 ;Enemy Sprite Constants
 def ENEMY_SPRITE_0                  equ (_OAMRAM + 4)
 def ENEMY_FIXED_X_0                 equ 83
-def ENEMY_START_Y_0                 equ 0
-def ENEMY_TILEID_0                  equ 2
+def ENEMY_START_Y_0                 equ 10
+def ENEMY_TILEID_0                  equ 4
 def ENEMY_FLAGS                     equ 0
 
 def ENEMY_SPRITE_1                  equ (_OAMRAM + 8)
 def ENEMY_FIXED_X_1                 equ 59
 def ENEMY_START_Y_1                 equ 0
-def ENEMY_TILEID_1                  equ 1
+def ENEMY_TILEID_1                  equ 6
 
 def ENEMY_SPRITE_2                  equ (_OAMRAM + 12)
 def ENEMY_FIXED_X_2                 equ 106
-def ENEMY_START_Y_2                 equ 0
+def ENEMY_START_Y_2                 equ 15
 def ENEMY_TILEID_2                  equ 2
 
 macro InitEnemyRandom
@@ -37,13 +37,14 @@ macro InitEnemyRandom
     copy [(\1 + OAMA_FLAGS)], ENEMY_FLAGS
 endm
 
-macro InitEnemyFixedRandomStart
-    RANDOM_X
-    ld [(\1 + OAMA_X)], a
+
+macro InitEnemyFixed
+    copy [(\1 + OAMA_X)], \2
     copy [(\1 + OAMA_Y)], \3
     copy [(\1 + OAMA_TILEID)], \4
     copy [(\1 + OAMA_FLAGS)], ENEMY_FLAGS
 endm
+
 
 macro UpdateEnemyRandom
     ld a, [GAME_LEVEL]
