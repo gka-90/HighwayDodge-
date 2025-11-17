@@ -9,7 +9,7 @@ include "src/hardware.inc"
 include "src/joypad.inc"
 include "src/utils.inc"
 include "src/enemies.inc"
-
+;include "src/level1.asm"
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
@@ -44,24 +44,13 @@ main:
         jr nz, .pre_game_loop
 
     ;initialize sprites
-    call init_player
-    InitEnemyRandom ENEMY_SPRITE_0, ENEMY_FIXED_X_0, ENEMY_START_Y_0, ENEMY_TILEID_0
-    InitEnemyFixedRandomStart ENEMY_SPRITE_1, ENEMY_FIXED_X_1, ENEMY_START_Y_1, ENEMY_TILEID_1
+    call init_level1
 
-
-    .game_started_loop
-        halt
-        UpdateJoypad
-        ld a, [GAME_STATE]
-        cp GAME_STATE_OVER
-        jp z, .game_over_loop
-            call move_player
-            UpdateEnemyRandom ENEMY_SPRITE_0, ENEMY_START_Y_0, 3
-            UpdateEnemyFixed  ENEMY_SPRITE_1, ENEMY_START_Y_1, 5, ENEMY_FIXED_X_1
-
-            call update_graphics
-            jp .game_started_loop
-
+    .level1_loop
+    call update_level1
+    ld a, [GAME_STATE]
+    cp GAME_STATE_OVER
+    jr nz, .level1_loop
 
     ;press start to restart game
     .game_over_loop
