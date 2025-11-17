@@ -50,13 +50,7 @@ macro CheckCollisions
     add a, 16
     cp c
     jr c, .no_collision\@
-
-        copy [rNR10], $4E
-        copy [rNR11], $80
-        copy [rNR12], $F0
-        copy [rNR13], $E1
-        copy [rNR14], $87
-
+        CrashSound
         call handle_collision
 
     .no_collision\@
@@ -75,5 +69,17 @@ handle_collision:
     ld a, GAME_STATE_OVER
     ld [GAME_STATE], a
     ret
+
+; sound for collsion
+macro CrashSound
+    ld a, %10000000
+    ld [rNR41], a
+    ld a, %11100000
+    ld [rNR42], a
+    ld a, %00011111
+    ld [rNR43], a
+    ld a, %11000000
+    ld [rNR44], a
+endm
 
 endc

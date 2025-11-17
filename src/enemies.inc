@@ -26,7 +26,7 @@ def ENEMY_TILEID_1                  equ 6
 
 def ENEMY_SPRITE_2                  equ (_OAMRAM + 12)
 def ENEMY_FIXED_X_2                 equ 106
-def ENEMY_START_Y_2                 equ 15
+def ENEMY_START_Y_2                 equ 20
 def ENEMY_TILEID_2                  equ 2
 
 macro InitEnemyRandom

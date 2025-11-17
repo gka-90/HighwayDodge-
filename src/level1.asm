@@ -13,6 +13,8 @@ include "src/joypad.inc"
 
 section "level1", rom0
 
+
+
 init_level1:
     call init_player
 
@@ -28,7 +30,9 @@ init_level1:
 
 update_level1:
     halt
+
     UpdateJoypad
+    EngineLoopSound
 
     ld a, [GAME_STATE]
     cp GAME_STATE_OVER

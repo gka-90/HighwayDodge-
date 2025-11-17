@@ -142,6 +142,20 @@ macro PlayerFlashEffect
 .flash_done\@
 endm
 
+;sound for game background
+macro EngineLoopSound
+    ld a, %01000000
+    ld [rNR21], a
+
+    ld a, %01110000
+    ld [rNR22], a
+
+    ld a, $70
+    ld [rNR23], a
+
+    ld a, %11000000
+    ld [rNR24], a
+endm
 
 endc
 

@@ -21,7 +21,6 @@ init_player:
     ret
 
 move_player:
-
     ;if no direction is being pressed, move to the end
     ld a, [PAD_CURR]
     and PADF_LEFT | PADF_RIGHT | PADF_UP | PADF_DOWN
@@ -33,11 +32,6 @@ move_player:
     ld a, [PAD_CURR]
     bit PADB_LEFT, a
     jr nz, .check_right
-        copy [rNR10], $00
-        copy [rNR11], $80
-        copy [rNR12], $F3
-        copy [rNR13], $83
-        copy [rNR14], $87
         ld a, [PLAYER_SPRITE + OAMA_X]
         cp PLAYER_LEFT_MIN
         jr z, .check_right
