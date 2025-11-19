@@ -66,8 +66,8 @@ handle_collision:
     call clear_sprites
     EnableLCD_NoWindow
 
-    ld a, GAME_STATE_OVER
-    ld [GAME_STATE], a
+    copy [GAME_STATE], GAME_STATE_OVER
+    copy [LEVEL_INITIALIZED], LEVEL_NOT_INITIALIZED
     ret
 
 ; sound for collsion

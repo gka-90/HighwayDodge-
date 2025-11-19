@@ -22,20 +22,31 @@ def BACKGROUND_START_X              equ 30
 def BACKGROUND_START_Y              equ 0
 def BACKGROUND_END                  equ 144
 
+def LEVEL_NOT_INITIALIZED           equ 0
+def LEVEL_IS_INITIALIZED               equ 1
+
 def WINDOW_DISPLAY_START            equ ($9C41)
 def WINDOW_DISPLAY_ROW2             equ ($9C61)
-def WINDOW_TIMER_START              equ ($9C46)
+def WINDOW_TIMER_START              equ ($9C47)
 def WINDOW_LEVEL_START              equ ($9C50)
 
 def SCORE_DISPLAY_HEIGHT            equ (120)
 
 ; Game State Constants
 def GAME_STATE_NOT_STARTED          equ (0)
-def GAME_STATE_STARTING_UP          equ (1)
-def GAME_STATE_STARTING_DOWN        equ (2)
-def GAME_STATE_STARTED              equ (3)
+def GAME_STATE_LEVEL_1              equ (1)
+def GAME_STATE_LEVEL_2              equ (2)
+def GAME_STATE_LEVEL_3              equ (3)
+def GAME_STATE_FINAL_LEVEL          equ (3)
 def GAME_STATE_ENDING               equ (4)
 def GAME_STATE_OVER                 equ (5)
+def GAME_STATE_STARTING                 equ (5)
+
+def WINDOW_PRE_START                equ (0)
+def WINDOW_STARTING_UP              equ (1)
+def WINDOW_STARTING_DOWN            equ (2)
+def WINDOW_DISPLAYING_SCORE         equ (3)
+def WINDOW_DISPLAYING_END_SCREEN    equ (4)
 
 ;Player Sprite Constants
 def PLAYER_SPRITE                   equ _OAMRAM

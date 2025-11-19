@@ -10,30 +10,16 @@ include "src/wram.inc"
 
 section "endscreen", rom0
 
-def TILES_COUNT                     equ (384)
-def BYTES_PER_TILE                  equ (16)
-def TILES_BYTE_SIZE                 equ (TILES_COUNT * BYTES_PER_TILE)
-
-def TILEMAPS_COUNT                  equ (2)
-def BYTES_PER_TILEMAP               equ (1024)
-def TILEMAPS_BYTE_SIZE              equ (TILEMAPS_COUNT * BYTES_PER_TILEMAP)
-
-def GRAPHICS_DATA_SIZE              equ (TILES_BYTE_SIZE + TILEMAPS_BYTE_SIZE)
-def GRAPHICS_DATA_ADDRESS_END       equ ($8000)
-def GRAPHICS_DATA_ADDRESS_START     equ (GRAPHICS_DATA_ADDRESS_END - GRAPHICS_DATA_SIZE)
 
 
-macro LoadGraphicsDataIntoVRAM
-    ld de, GRAPHICS_DATA_ADDRESS_START
-    ld hl, _VRAM8000
-    .load_tile\@
-        ld a, [de]
-        inc de
-        ld [hli], a
-        ld a, d
-        cp a, high(GRAPHICS_DATA_ADDRESS_END)
-        jr nz, .load_tile\@
-endm
+game_over:
+    ld a, [GAME_STATE]
+    cp a, GAME_STATE_OVER
+    jr nz, .done
+        call restart_game
+    .done
+ret
+
 
 init_endscreen_graphics:
     ; init the palettes
@@ -58,21 +44,26 @@ init_endscreen_graphics:
     ei
 
     ; place the window at the top of the LCD
-    ld a, WINDOW_START_X
-    ld [rWX], a
-    ld a, WINDOW_START_Y
-    ld [rWY], a
+    copy [rWX], WINDOW_START_X
+    copy [rWY], WINDOW_START_Y
 
     ; set the background position
-    ld a, BACKGROUND_START_X
-    ld [rSCX], a
-    ld a, BACKGROUND_START_Y
-    ld [rSCY], a
+    copy [rSCX], BACKGROUND_START_X
+    copy [rSCY], BACKGROUND_START_Y
 
-    ld a, GAME_STATE_NOT_STARTED
-    ld [GAME_STATE], a
+
 
     ret
 
-export init_endscreen_graphics
+
+restart_game:
+    DisableLCD
+    call init_endscreen_graphics
+    EnableLCD
+
+    copy [GAME_STATE], GAME_STATE_NOT_STARTED
+    copy [WINDOW_STATE], WINDOW_PRE_START
+    ret
+
+export init_endscreen_graphics, restart_game 
 

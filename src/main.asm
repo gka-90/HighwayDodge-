@@ -9,7 +9,12 @@ include "src/hardware.inc"
 include "src/joypad.inc"
 include "src/utils.inc"
 include "src/enemies.inc"
-;include "src/level1.asm"
+include "src/level_1.asm"
+include "src/level_2.asm"
+;include "src/level_3.asm"
+include "src/pre_game.asm"
+include "src/graphics.asm"
+include "src/endscreen.asm"
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
@@ -23,53 +28,15 @@ entrypoint:
 
 section "main", rom0[$0150]
 main:
-    ; perform any initialization before starting the game loop
-    DisableLCD
-    call init_graphics
-    EnableLCD
-    InitJoypad
-
-    ;init sound
-    copy [rNR52], AUDENA_ON
-    copy [rNR50], $77
-    copy [rNR51], $FF
-
-    ;loop for as long as the start screen hasn't moved off screen
-    .pre_game_loop
-        halt
+    call initialize_game
+    .game_loop
         UpdateJoypad
-        call update_window
-        ld a, [GAME_STATE]
-        cp GAME_STATE_STARTED
-        jr nz, .pre_game_loop
+        halt
+        call pre_game
+        call level_1
+        call level_2
+        ;call level_3
+        ;call final_level
+        call game_over
+    jr .game_loop
 
-    ;initialize sprites
-    call init_level1
-
-    .level1_loop
-    call update_level1
-    ld a, [GAME_STATE]
-    cp GAME_STATE_OVER
-    jr nz, .level1_loop
-
-    ;press start to restart game
-    .game_over_loop
-    halt
-    UpdateJoypad
-    ld a, [PAD_CURR]
-    bit PADB_START, a
-    jr z, .game_over_loop
-        call restart_game
-        jp .pre_game_loop
-
-
-
-; clears the lcd and restart the game
-restart_game:
-    DisableLCD
-    call init_endscreen_graphics
-    EnableLCD
-
-    ld a, GAME_STATE_NOT_STARTED
-    ld [GAME_STATE], a
-    ret

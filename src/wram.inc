@@ -12,13 +12,17 @@ def PAD_RLSE    rb 1
 
 ; WRAM variables for window
 
-; to represent whether the game has started, is currently started, currently ending, or over
+
+; to represent wether the game has started, is currently started, currently ending, or over
 def GAME_STATE          rb 1
+def WINDOW_STATE        rb 1
 def GAME_TIMER_LOWER    rb 1
 def GAME_TIMER_UPPER    rb 1
 def GAME_SCORE          rb 1
 def GAME_LEVEL          rb 1
-def RANDOM_SEED         rb 1
+def LEVEL_INITIALIZED   rb 1
+def TIMER_FRAMES        rb 1
+def TIMER_SECONDS       rb 1
 
 ; WRAM variables for sprites
 def SPRITE_0            rb 1

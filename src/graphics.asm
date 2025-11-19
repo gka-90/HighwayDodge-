@@ -10,6 +10,7 @@ include "src/wram.inc"
 include "src/collision.inc"
 include "src/graphics.inc"
 include "src/enemies.inc"
+include "src/window.asm"
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 section "vblank_interrupt", rom0[$0040]
@@ -101,11 +102,6 @@ init_graphics:
 
     ret
 
-update_window:
-    WindowStartAnimation
-    WindowMoveDown
-    WindowScrollUp
-    ret
 /*
 write_score_to_window:
     ld hl, WINDOW_TIMER_START
@@ -121,16 +117,25 @@ write_score_to_window:
     ld [hl], a
     ret
 */
+
+;scrolls the background
+update_graphics_scroll:
+    ld a, [rSCY]
+    inc a
+    ld [rSCY], a
+ret
+
+
 update_graphics:
 
     CheckCollisions PLAYER_SPRITE, ENEMY_SPRITE_0
     CheckCollisions PLAYER_SPRITE, ENEMY_SPRITE_1
     CheckCollisions PLAYER_SPRITE, ENEMY_SPRITE_2
     
-    UpdateGraphicsTimer
-    UpdateGraphicsScore
-    UpdateGraphicsScroll
-    ret
+    call update_timer
+    DrawTimer [TIMER_SECONDS], WINDOW_TIMER_START
+    call update_graphics_scroll
+ret
 
 export init_graphics, update_window, update_graphics, init_endscreen_graphics, write_to_window
 
@@ -150,6 +155,6 @@ section "text_data", rom0
 LOSE_MESSAGE:
     db "@@press@start@to@\n@try@again@\0"
 SCORE_DISPLAY:
-    db "scoreZPP@levelZQ@@\0"
+    db "timerZP@@levelZQ@@\0"
 
 export THIRD_TILEMAP, THIRD_TILEMAP_END, LOSE_MESSAGE

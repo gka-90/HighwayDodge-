@@ -100,6 +100,40 @@ macro UpdateEnemyFixed
 .done_move\@
 endm
 
+macro UpdateEnemyDiagonal
+    ld a, [GAME_LEVEL]
+    ld b, a
+    ld a, \3
+    sub a, b
+    ld b, a
+
+    ld a, [GAME_TIMER_LOWER]
+    and b
+    cp 0
+    jr z, .done_move_vertical\@
+
+        ld a, [(\1 + OAMA_Y)]
+        inc a
+        ld [(\1 + OAMA_Y)], a
+
+
+
+        cp SCORE_DISPLAY_HEIGHT
+        jr nz, .done_move_vertical\@
+
+            ld a, \2
+            ld [(\1 + OAMA_Y)], a
+            ld a, \4
+            ld [(\1 + OAMA_X)], a
+
+    .done_movevertical\@
+
+    ld a, [(\1 + OAMA_X)]
+    inc a
+    ld [(\1 + OAMA_X)], a
+
+
+endm
 
 endc
 
