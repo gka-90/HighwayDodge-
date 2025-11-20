@@ -1,6 +1,6 @@
 
 # when creating new .asm files add them to the following list
-SOURCES = src/main.asm
+SOURCES = src/main.asm src/endscreen.asm
 OBJECTS = $(patsubst src/%.asm,build/%.o,$(SOURCES))
 
 .PHONY: all clean

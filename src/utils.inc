@@ -23,11 +23,11 @@ def BACKGROUND_START_Y              equ 0
 def BACKGROUND_END                  equ 144
 
 def LEVEL_NOT_INITIALIZED           equ 0
-def LEVEL_IS_INITIALIZED               equ 1
+def LEVEL_IS_INITIALIZED            equ 1
 
 def WINDOW_DISPLAY_START            equ ($9C41)
 def WINDOW_DISPLAY_ROW2             equ ($9C61)
-def WINDOW_TIMER_START              equ ($9C47)
+def WINDOW_TIMER_START              equ ($9C46)
 def WINDOW_LEVEL_START              equ ($9C50)
 
 def SCORE_DISPLAY_HEIGHT            equ (120)
@@ -166,6 +166,37 @@ macro EngineLoopSound
 
     ld a, %11000000
     ld [rNR24], a
+endm
+
+macro DrawTimer
+    push af
+    push bc
+    push de
+    push hl
+
+    ld a, \1
+    ld e, 0
+    cp a, 10
+    jr c, .done\@
+    .less_than_10\@
+        inc e
+        sub a, 10
+        cp a, 10
+        jr nc, .less_than_10\@
+
+    .done\@
+
+    add a, $50
+    ld [\2 + 1], a
+
+    ld a, e
+    add a, $50
+    ld [\2], a
+
+    pop hl
+    pop de
+    pop bc
+    pop af
 endm
 
 endc

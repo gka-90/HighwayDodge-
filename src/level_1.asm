@@ -21,6 +21,7 @@ init_level_1:
     call init_timer
     call init_player
     InitEnemyFixed ENEMY_SPRITE_0, ENEMY_FIXED_X_0, ENEMY_START_Y_0, ENEMY_TILEID_0
+    InitEnemyFixed ENEMY_SPRITE_1, ENEMY_FIXED_X_1, ENEMY_START_Y_1, ENEMY_TILEID_1
     copy [LEVEL_INITIALIZED], LEVEL_IS_INITIALIZED
 
 level_1:
@@ -40,7 +41,8 @@ update_level_1:
     call update_timer
     EngineLoopSound
     call move_player
-    UpdateEnemyRandom ENEMY_SPRITE_0, ENEMY_START_Y_0, 3
+    UpdateEnemyRandom ENEMY_SPRITE_1, ENEMY_START_Y_1, 4, ENEMY_FIXED_X_1
+    UpdateEnemyFixed ENEMY_SPRITE_0, ENEMY_START_Y_0, 3, ENEMY_FIXED_X_0
     call update_graphics
 ret
 

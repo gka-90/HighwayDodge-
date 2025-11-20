@@ -14,7 +14,7 @@ include "src/level_2.asm"
 ;include "src/level_3.asm"
 include "src/pre_game.asm"
 include "src/graphics.asm"
-include "src/endscreen.asm"
+;include "src/endscreen.asm"
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
@@ -39,4 +39,3 @@ main:
         ;call final_level
         call game_over
     jr .game_loop
-

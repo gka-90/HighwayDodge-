@@ -102,22 +102,6 @@ init_graphics:
 
     ret
 
-/*
-write_score_to_window:
-    ld hl, WINDOW_TIMER_START
-    ld a, [GAME_SCORE]
-    IsolateTopDigit
-    add a, 20
-    ld [hl], a
-    inc hl
-
-    ld a, [GAME_SCORE]
-    IsolateBottomDigit
-    add a, 20
-    ld [hl], a
-    ret
-*/
-
 ;scrolls the background
 update_graphics_scroll:
     ld a, [rSCY]
@@ -131,7 +115,7 @@ update_graphics:
     CheckCollisions PLAYER_SPRITE, ENEMY_SPRITE_0
     CheckCollisions PLAYER_SPRITE, ENEMY_SPRITE_1
     CheckCollisions PLAYER_SPRITE, ENEMY_SPRITE_2
-    
+
     call update_timer
     DrawTimer [TIMER_SECONDS], WINDOW_TIMER_START
     call update_graphics_scroll
@@ -150,11 +134,11 @@ SECTION "more_graphics_data", ROM0
 THIRD_TILEMAP:
     incbin "assets/endscreen.tlm"
 THIRD_TILEMAP_END:
-
+/*
 section "text_data", rom0
 LOSE_MESSAGE:
     db "@@press@start@to@\n@try@again@\0"
 SCORE_DISPLAY:
     db "timerZP@@levelZQ@@\0"
-
-export THIRD_TILEMAP, THIRD_TILEMAP_END, LOSE_MESSAGE
+*/
+export THIRD_TILEMAP, THIRD_TILEMAP_END ;, LOSE_MESSAGE
