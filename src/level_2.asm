@@ -47,4 +47,4 @@ ret
 
 
 
-export init_level_2, level_2
+export init_level_2, level_2, update_level_2

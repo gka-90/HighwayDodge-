@@ -34,7 +34,7 @@ update_graphics_score:
         ld a, [hl]
         inc a
         cp $5A
-        jr nz, .roll1 
+        jr nz, .roll1
 
             ;rollover first digit
             ld [hl], $50
@@ -42,18 +42,18 @@ update_graphics_score:
             ld a, [hl]
             inc a
             cp $5A
-            jr nz, .roll2 
+            jr nz, .roll2
 
                 ;rollover second digit = increase level
 
-        .roll2 
+        .roll2
         ld [hl], a
-        jr .done_score 
+        jr .done_score
 
-        .roll1 
+        .roll1
         ld [hl], a
 
-.done_score 
+.done_score
 ret
 
 
@@ -61,12 +61,12 @@ ret
 window_start_animation:
     ld a, [PAD_CURR]
     and PADF_START
-    jr nz, .done 
+    jr nz, .done
         ld a, [WINDOW_STATE]
         cp WINDOW_PRE_START
-        jr nz, .done 
+        jr nz, .done
             copy [WINDOW_STATE], WINDOW_STARTING_DOWN
-            jr .done 
+            jr .done
 
 .done
 ret
@@ -115,7 +115,7 @@ window_scroll_up:
             dec a
             ld [rWY], a
     .done
-ret 
+ret
 
 increase_level:
     ld a, [GAME_LEVEL]
@@ -134,3 +134,5 @@ increase_level:
     copy [LEVEL_INITIALIZED], LEVEL_NOT_INITIALIZED
 
 ret
+
+export increase_level, update_window ;  window_scroll_up, window_move_down, window_start_animation, 

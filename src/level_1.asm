@@ -10,8 +10,8 @@ include "src/hardware.inc"
 include "src/wram.inc"
 include "src/enemies.inc"
 include "src/joypad.inc"
-include "src/player.asm"
-include "src/timer.asm"
+;include "src/player.asm"
+;include "src/timer.asm"
 
 
 section "level1", rom0
@@ -47,4 +47,4 @@ update_level_1:
 ret
 
 
-export init_level_1, level_1
+export init_level_1, level_1, update_level_1

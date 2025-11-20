@@ -21,21 +21,6 @@ init_player:
     ret
 
 move_player:
-    ; so this beginning block checks if left and right are pressed move down
-    ld a, [PAD_CURR]
-    and PADF_LEFT | PADF_RIGHT
-    cp PADF_LEFT | PADF_RIGHT
-    jr nz, .normal_movement
-
-        ld a, [PLAYER_SPRITE + OAMA_Y]
-        cp PLAYER_DOWN_MAX
-        jr z, .done_move
-            inc a
-            ld [PLAYER_SPRITE + OAMA_Y], a
-            jr .done_move
-
-
-    .normal_movement:
     ;if no direction is being pressed, move to the end
     ld a, [PAD_CURR]
     and PADF_LEFT | PADF_RIGHT | PADF_UP | PADF_DOWN

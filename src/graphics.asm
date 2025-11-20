@@ -8,9 +8,9 @@ include "src/utils.inc"
 include "src/hardware.inc"
 include "src/wram.inc"
 include "src/collision.inc"
-include "src/graphics.inc"
+;include "src/graphics.inc"
 include "src/enemies.inc"
-include "src/window.asm"
+;include "src/window.asm"
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 section "vblank_interrupt", rom0[$0040]
@@ -141,4 +141,4 @@ LOSE_MESSAGE:
 SCORE_DISPLAY:
     db "timerZP@@levelZQ@@\0"
 */
-export THIRD_TILEMAP, THIRD_TILEMAP_END ;, LOSE_MESSAGE
+export THIRD_TILEMAP, THIRD_TILEMAP_END, BYTES_PER_TILEMAP ;, LOSE_MESSAGE

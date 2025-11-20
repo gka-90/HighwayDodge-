@@ -16,12 +16,12 @@ pre_game:
     .done
     ret
 
-    
+
 
 initialize_game:
     copy [WINDOW_STATE], 0
     copy [GAME_STATE], 0
-    
+
 
 
     DisableLCD
@@ -36,4 +36,4 @@ initialize_game:
 ret
 
 
-export initialize_game, start_screen,
+export initialize_game, pre_game, ;start_screen, 
