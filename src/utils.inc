@@ -28,7 +28,7 @@ def LEVEL_IS_INITIALIZED            equ 1
 def WINDOW_DISPLAY_START            equ ($9C41)
 def WINDOW_DISPLAY_ROW2             equ ($9C61)
 def WINDOW_TIMER_START              equ ($9C46)
-def WINDOW_LEVEL_START              equ ($9C50)
+def WINDOW_LEVEL_START              equ ($9C4F)
 
 def SCORE_DISPLAY_HEIGHT            equ (120)
 
@@ -62,7 +62,8 @@ def PLAYER_RIGHT_MAX                equ 116
 def PLAYER_UP_MAX                   equ 15
 def PLAYER_DOWN_MAX                 equ 120
 
-def PLAYER_FLASH_TIMER equ 1
+def PLAYER_FLASH_TIMER              equ 1
+def DIGIT_TILE_OFFSET               equ($50)
 
 ; copy \2 into \1 through (a)
 ; example: copy [$FF84], 10

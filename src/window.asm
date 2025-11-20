@@ -135,4 +135,4 @@ increase_level:
 
 ret
 
-export increase_level, update_window ;  window_scroll_up, window_move_down, window_start_animation, 
+export increase_level, update_window ;  window_scroll_up, window_move_down, window_start_animation,
