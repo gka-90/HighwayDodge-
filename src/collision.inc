@@ -56,7 +56,7 @@ macro CheckCollisions
     .no_collision\@
     endm
 
-
+/*
 ;shows endscreen tilemap after collision
 handle_collision:
     ld a, 8
@@ -69,6 +69,33 @@ handle_collision:
     copy [GAME_STATE], GAME_STATE_OVER
     copy [LEVEL_INITIALIZED], LEVEL_NOT_INITIALIZED
     ret
+*/
+
+handle_collision:
+    ld a, 8
+    ld [PLAYER_FLASH_TIMER], a
+
+    DisableLCD
+    call clear_sprites
+
+    ld a, [GAME_LEVEL]
+    cp a, 2
+    jr z, .call_level_2
+
+    ; Default or Level 1 collision
+    call init_endscreen_level1
+    jr .continue
+
+.call_level_2:
+    call init_endscreen_level2
+
+.continue:
+    EnableLCD_NoWindow
+
+    copy [GAME_STATE], GAME_STATE_OVER
+    copy [LEVEL_INITIALIZED], LEVEL_NOT_INITIALIZED
+    ret
+
 
 ; sound for collsion
 macro CrashSound

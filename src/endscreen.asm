@@ -36,8 +36,6 @@ endm
 
 section "endscreen", rom0
 
-
-
 game_over:
     ld a, [GAME_STATE]
     cp a, GAME_STATE_OVER
@@ -46,8 +44,39 @@ game_over:
     .done
 ret
 
+init_endscreen_level1:
+    ; init the palettes
+    ld a, %11100100
+    ld [rBGP], a
+    ld [rOBP0], a
+    ld [rOBP1], a
 
-init_endscreen_graphics:
+    ; init graphics data
+    InitOAM
+    LoadGraphicsDataIntoVRAM
+
+    LoadTilemap THIRD_TILEMAP, _SCRN1
+
+    ld de, LOSE_MESSAGE_L1
+    ld hl, WINDOW_DISPLAY_START
+    call write_to_window
+
+    ; enable the vblank interrupt
+    ld a, IEF_VBLANK
+    ld [rIE], a
+    ei
+
+    ; place the window at the top of the LCD
+    copy [rWX], WINDOW_START_X
+    copy [rWY], WINDOW_START_Y
+
+    ; set the background position
+    copy [rSCX], BACKGROUND_START_X
+    copy [rSCY], BACKGROUND_START_Y
+
+    ret
+
+init_endscreen_level2:
     ; init the palettes
     ld a, %11100100
     ld [rBGP], a
@@ -79,18 +108,69 @@ init_endscreen_graphics:
 
     ret
 
+init_endscreen_level3:
+    ; init the palettes
+    ld a, %11100100
+    ld [rBGP], a
+    ld [rOBP0], a
+    ld [rOBP1], a
+
+    ; init graphics data
+    InitOAM
+    LoadGraphicsDataIntoVRAM
+
+    LoadTilemap THIRD_TILEMAP, _SCRN1
+
+    ld de, WIN_MESSAGE
+    ld hl, WINDOW_DISPLAY_START
+    call write_to_window
+
+    ; enable the vblank interrupt
+    ld a, IEF_VBLANK
+    ld [rIE], a
+    ei
+
+    ; place the window at the top of the LCD
+    copy [rWX], WINDOW_START_X
+    copy [rWY], WINDOW_START_Y
+
+    ; set the background position
+    copy [rSCX], BACKGROUND_START_X
+    copy [rSCY], BACKGROUND_START_Y
+
+    ret
 
 restart_game:
     DisableLCD
-    ld de, LOSE_MESSAGE_L1
-    call init_endscreen_graphics
+
+    ld a, [GAME_LEVEL]
+    cp 2
+    jr z, .level2
+
+    call init_endscreen_level1
+    jr .set_state
+
+.level2:
+    call init_endscreen_level2
+
+.set_state:
+    EnableLCD
+    copy [GAME_STATE], GAME_STATE_NOT_STARTED
+    copy [WINDOW_STATE], WINDOW_PRE_START
+    ret
+
+/*
+restart_game:
+    DisableLCD
+    call init_endscreen_level3
     EnableLCD
 
     copy [GAME_STATE], GAME_STATE_NOT_STARTED
     copy [WINDOW_STATE], WINDOW_PRE_START
     ret
+*/
 
-export init_endscreen_graphics, restart_game, game_over
+export restart_game, game_over, init_endscreen_level1, init_endscreen_level2, init_endscreen_level3
 
 section "endscreen_data", rom0
 LOSE_MESSAGE_L1:

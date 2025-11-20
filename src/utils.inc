@@ -87,6 +87,7 @@ macro DisableLCD
     ld [rLCDC], a
 endm
 
+
 ; clear the OAM
 macro InitOAM
     ld c, OAM_COUNT
@@ -198,6 +199,7 @@ macro DrawTimer
     pop bc
     pop af
 endm
+
 
 endc
 

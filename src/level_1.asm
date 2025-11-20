@@ -18,6 +18,8 @@ section "level1", rom0
 
 
 init_level_1:
+    ld a, 1
+    ld [GAME_LEVEL], a
     call init_timer
     call init_player
     InitEnemyFixed ENEMY_SPRITE_0, ENEMY_FIXED_X_0, ENEMY_START_Y_0, ENEMY_TILEID_0
