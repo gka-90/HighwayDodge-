@@ -1,7 +1,7 @@
 ;
-; @file enemy.asm
+; @file utils.inc
 ; @author George Gordon and Gideon Kobea
-; @date 11/06/2025
+; @date 11/20/2025
 ; @brief contains the constant used by our game and and the following useful macros:
 ;copy, DisableLCD, InitOAM, EnableLCD
 ;
@@ -37,10 +37,9 @@ def GAME_STATE_NOT_STARTED          equ (0)
 def GAME_STATE_LEVEL_1              equ (1)
 def GAME_STATE_LEVEL_2              equ (2)
 def GAME_STATE_LEVEL_3              equ (3)
-def GAME_STATE_FINAL_LEVEL          equ (3)
-def GAME_STATE_ENDING               equ (4)
-def GAME_STATE_OVER                 equ (5)
-def GAME_STATE_STARTING                 equ (5)
+def GAME_STATE_FINAL_LEVEL          equ (4)
+def GAME_STATE_OVER                 equ (6)
+def GAME_STATE_STARTING             equ (7)
 
 def WINDOW_PRE_START                equ (0)
 def WINDOW_STARTING_UP              equ (1)
@@ -123,11 +122,6 @@ macro LoadTilemap
         jr nz, .copy_tileid\@
 endm
 
-; enable LCD without showing window layer
-macro EnableLCD_NoWindow
-    ld a, LCDCF_ON | LCDCF_BG8800 | LCDCF_BG9800 | LCDCF_OBJ16 | LCDCF_OBJON | LCDCF_BGON
-    ld [rLCDC], a
-endm
 
 macro PlayerFlashEffect
     ; if timer is 0 then ensure normal palette and exit

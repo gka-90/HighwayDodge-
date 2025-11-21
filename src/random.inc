@@ -1,3 +1,11 @@
+;
+; @file random.inc
+; @author Goerge Gordon and Gideon Kobea
+; @date 11/20/2025
+; @code to get a random number 1-3
+;
+
+
 if !DEF(RANDOM_INC)
 def RANDOM_INC equ 1
 
@@ -18,7 +26,7 @@ macro RANDOM_X
 
     ; if value is 2 = lane 2
     cp 2
-    jr z, .two\@
+    jr z, .zero\@
 
     ; if value is 1 = lane 1
     cp 1

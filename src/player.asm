@@ -1,7 +1,7 @@
 ;
-; @file enemy.asm
+; @file player.asm
 ; @author Goerge Gordon and Gideon Kobea
-; @date 11/06/2025
+; @date 11/20/2025
 ; @brief functions to initialize our sprite and update its position based on input
 ;
 
@@ -70,9 +70,9 @@ move_player:
         jr z, .done_move
             inc a
             ld [PLAYER_SPRITE + OAMA_Y], a
+    
     .done_move
-
-    ret
+ret
 
 clear_sprites:
     ld hl, _OAMRAM

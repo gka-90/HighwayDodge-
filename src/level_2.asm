@@ -1,8 +1,8 @@
 ;
 ; @file level_2.asm
 ; @author George Gordon and Gideon Kobea
-; @date 11/18/2025
-; @brief contains the logic for all three levels
+; @date 11/20/2025
+; @brief contains the logic for the second level
 ;
 
 include "src/utils.inc"
@@ -14,11 +14,17 @@ include "src/joypad.inc"
 
 section "level2", rom0
 
+def LEVEL_2_DURATION                  equ (40)
+def LEVEL_2_PHASE_1_ENDTIME           equ (20)
+def LEVEL_2_SPRITE_0_SPEED_1          equ (1)
+def LEVEL_2_SPRITE_1_SPEED_1          equ (1)
+def LEVEL_2_SPRITE_2_SPEED_1          equ (1)
+def LEVEL_2_SPRITE_0_SPEED_2          equ (2)
+def LEVEL_2_SPRITE_1_SPEED_2          equ (2)
+def LEVEL_2_SPRITE_2_SPEED_2          equ (2)
 
 init_level_2:
-    ld a, 2
-    ld [GAME_LEVEL], a
-    call init_player
+    ld a, LEVEL_2_DURATION
     call init_timer
     InitEnemyFixed ENEMY_SPRITE_0, ENEMY_FIXED_X_0, ENEMY_START_Y_0, ENEMY_TILEID_0
     InitEnemyFixed ENEMY_SPRITE_1, ENEMY_FIXED_X_1, ENEMY_START_Y_1, ENEMY_TILEID_1
@@ -41,9 +47,32 @@ level_2:
 update_level_2:
     EngineLoopSound
     call move_player
-    UpdateEnemyFixed ENEMY_SPRITE_0, ENEMY_START_Y_0, 3, ENEMY_FIXED_X_0
-    UpdateEnemyFixed ENEMY_SPRITE_1, ENEMY_START_Y_1, 4, ENEMY_FIXED_X_1
-    UpdateEnemyFixed ENEMY_SPRITE_2, ENEMY_START_Y_2, 5, ENEMY_FIXED_X_2
+    ld a, [TIMER_SECONDS]
+    inc a
+    dec a
+
+    jr nz, .continue
+        call advance_level
+    .continue
+    
+    cp a, LEVEL_2_PHASE_1_ENDTIME
+    jr c, .phase_2
+
+
+    .phase_1
+        UpdateEnemyFixed ENEMY_SPRITE_0, ENEMY_START_Y_0, LEVEL_2_SPRITE_0_SPEED_1, ENEMY_FIXED_X_0
+        UpdateEnemyFixed ENEMY_SPRITE_1, ENEMY_START_Y_1, LEVEL_2_SPRITE_1_SPEED_1, ENEMY_FIXED_X_1
+        UpdateEnemyFixed ENEMY_SPRITE_2, ENEMY_START_Y_2, LEVEL_2_SPRITE_2_SPEED_1, ENEMY_FIXED_X_2
+        jp .done
+
+    .phase_2
+        UpdateEnemyFixed ENEMY_SPRITE_0, ENEMY_START_Y_0, LEVEL_2_SPRITE_0_SPEED_2, ENEMY_FIXED_X_0
+        UpdateEnemyFixed ENEMY_SPRITE_1, ENEMY_START_Y_1, LEVEL_2_SPRITE_1_SPEED_2, ENEMY_FIXED_X_1
+        UpdateEnemyFixed ENEMY_SPRITE_2, ENEMY_START_Y_2, LEVEL_2_SPRITE_2_SPEED_2, ENEMY_FIXED_X_2
+
+    .done
+
+
     call update_graphics
 ret
 

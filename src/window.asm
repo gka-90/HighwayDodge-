@@ -1,8 +1,8 @@
 ;
-; @file enemy.asm
+; @file window.asm
 ; @author Goerge Gordon and Gideon Kobea
-; @date 11/06/2025
-; @brief functions to initialize our sprite and update its position based on input
+; @date 11/20/2025
+; @brief updates the windoes movement up and down as the game starts
 ;
 
 include "src/utils.inc"
@@ -14,46 +14,15 @@ section "window", rom0
 ;updates the lower + upper game timer
 
 
-macro NumberToTile
-    ld a, /1
-    add a, DIGIT_TILE_OFFSET
-    ld b, a
-endm
-
 update_window:
     call window_start_animation
     call window_move_down
     call window_scroll_up
 ret
 
+write_level:
+    ld a, [GAME_STATE]
 
-update_graphics_score:
-
-        ld hl, WINDOW_TIMER_START
-        inc hl
-        ld a, [hl]
-        inc a
-        cp $5A
-        jr nz, .roll1
-
-            ;rollover first digit
-            ld [hl], $50
-            dec hl
-            ld a, [hl]
-            inc a
-            cp $5A
-            jr nz, .roll2
-
-                ;rollover second digit = increase level
-
-        .roll2
-        ld [hl], a
-        jr .done_score
-
-        .roll1
-        ld [hl], a
-
-.done_score
 ret
 
 
@@ -117,11 +86,7 @@ window_scroll_up:
     .done
 ret
 
-increase_level:
-    ld a, [GAME_LEVEL]
-    inc a
-    ld [GAME_LEVEL], a
-
+advance_level:
     ld a, [GAME_STATE]
     inc a
     ld [GAME_STATE], a
@@ -135,4 +100,4 @@ increase_level:
 
 ret
 
-export increase_level, update_window ;  window_scroll_up, window_move_down, window_start_animation,
+export advance_level, update_window

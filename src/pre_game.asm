@@ -1,3 +1,10 @@
+;
+; @file pre_game.asm
+; @author Goerge Gordon and Gideon Kobea
+; @date 11/20/2025
+; @brief the code to initialize the game and the part of the game loop before the game starts
+;
+
 include "src/hardware.inc"
 include "src/joypad.inc"
 include "src/utils.inc"
@@ -16,13 +23,9 @@ pre_game:
     .done
     ret
 
-
-
 initialize_game:
     copy [WINDOW_STATE], 0
     copy [GAME_STATE], 0
-
-
 
     DisableLCD
     call init_graphics
@@ -34,6 +37,5 @@ initialize_game:
     copy [rNR50], $77
     copy [rNR51], $FF
 ret
-
 
 export initialize_game, pre_game, ;start_screen, 

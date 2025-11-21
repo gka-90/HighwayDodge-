@@ -1,7 +1,7 @@
 ;
 ; @file graphics.asm
 ; @author George Gordon and Gideon Kobea
-; @date 11/6/2025
+; @date 11/20/2025
 ; brief: graphics constant and functions to initialize graphics as well as to update the window
 ;
 include "src/utils.inc"
@@ -121,7 +121,7 @@ update_graphics:
     call update_graphics_scroll
 ret
 
-export init_graphics, update_window, update_graphics, init_endscreen_graphics, write_to_window
+export init_graphics, update_graphics, write_to_window
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
@@ -134,11 +134,6 @@ SECTION "more_graphics_data", ROM0
 THIRD_TILEMAP:
     incbin "assets/endscreen.tlm"
 THIRD_TILEMAP_END:
-/*
-section "text_data", rom0
-LOSE_MESSAGE:
-    db "@@press@start@to@\n@try@again@\0"
-SCORE_DISPLAY:
-    db "timerZP@@levelZQ@@\0"
-*/
-export THIRD_TILEMAP, THIRD_TILEMAP_END, BYTES_PER_TILEMAP ;, LOSE_MESSAGE
+
+export THIRD_TILEMAP, THIRD_TILEMAP_END, BYTES_PER_TILEMAP
+

@@ -1,7 +1,7 @@
 ;
 ; @file enemy.asm
 ; @author George Gordon and Gideon Kobea
-; @date 11/06/2025
+; @date 11/20/2025
 ; @brief function to initialize an enemy sprite randomly and a function to move the sprite downward constantly.
 ;
 
@@ -47,92 +47,86 @@ endm
 
 
 macro UpdateEnemyRandom
-    ld a, [GAME_LEVEL]
-    ld b, a
-    ld a, \3
-    sub a, b
-    ld b, a
 
-    ld a, [GAME_TIMER_LOWER]
-    and b
-    cp 0
-    jr z, .done_move\@
+    ld a, [(\1 + OAMA_Y)]
+    add a, \3
+    ld [(\1 + OAMA_Y)], a
 
-        ld a, [(\1 + OAMA_Y)]
-        inc a
+    cp SCORE_DISPLAY_HEIGHT
+    jr c, .done_move\@
+
+        ld a, \2
         ld [(\1 + OAMA_Y)], a
-
-        cp SCORE_DISPLAY_HEIGHT
-        jr nz, .done_move\@
-
-            ld a, \2
-            ld [(\1 + OAMA_Y)], a
-            RANDOM_X
-            ld [(\1 + OAMA_X)], a
+        RANDOM_X
+        ld [(\1 + OAMA_X)], a
 
 .done_move\@
 endm
 
 macro UpdateEnemyFixed
-    ld a, [GAME_LEVEL]
-    ld b, a
-    ld a, \3
-    sub a, b
-    ld b, a
+    ld a, [(\1 + OAMA_Y)]
+    add a, \3
+    ld [(\1 + OAMA_Y)], a
 
-    ld a, [GAME_TIMER_LOWER]
-    and b
-    cp 0
-    jr z, .done_move\@
+    cp SCORE_DISPLAY_HEIGHT
+    jr c, .done_move\@
 
-        ld a, [(\1 + OAMA_Y)]
-        inc a
+        ld a, \2
         ld [(\1 + OAMA_Y)], a
-
-        cp SCORE_DISPLAY_HEIGHT
-        jr nz, .done_move\@
-
-            ld a, \2
-            ld [(\1 + OAMA_Y)], a
-            ld a, \4
-            ld [(\1 + OAMA_X)], a
+        ld a, \4
+        ld [(\1 + OAMA_X)], a
 
 .done_move\@
 endm
 
 macro UpdateEnemyDiagonal
-    ld a, [GAME_LEVEL]
-    ld b, a
-    ld a, \3
-    sub a, b
-    ld b, a
 
-    ld a, [GAME_TIMER_LOWER]
-    and b
-    cp 0
-    jr z, .done_move_vertical\@
+    ; \1: address of the sprite's OAM
+    ; \2: initial Y position
+    ; \3: speed 
+
+    jr z, .done_move\@
 
         ld a, [(\1 + OAMA_Y)]
-        inc a
+        add a, \3
         ld [(\1 + OAMA_Y)], a
 
+        ld a, [(\1 + OAMA_FLAGS)] 
+        and OAMF_DIRECTION_LEFT  
+        jr nz, .move_left_and_check\@ 
 
+.move_right_and_check\@
 
+        ld hl, (\1 + OAMA_X)
+        inc [hl]          
+        ld a, [hl]
+        cp PLAYER_RIGHT_MAX
+        jr c, .check_screen_wrap\@
+        jr .flip_direction\@     
+
+.move_left_and_check\@
+        ld hl, (\1 + OAMA_X)
+        dec [hl]
+        ld a, [hl]
+        cp PLAYER_LEFT_MIN
+        jr nc, .check_screen_wrap\@
+
+.flip_direction\@
+
+        ld hl, (\1 + OAMA_FLAGS)
+        ld a, [hl]   
+        xor OAMF_DIRECTION_LEFT    
+        ld [hl], a            
+
+.check_screen_wrap\@
+        ld a, [(\1 + OAMA_Y)]
         cp SCORE_DISPLAY_HEIGHT
-        jr nz, .done_move_vertical\@
+        jr c, .done_move\@
 
             ld a, \2
             ld [(\1 + OAMA_Y)], a
-            ld a, \4
-            ld [(\1 + OAMA_X)], a
 
-    .done_movevertical\@
-
-    ld a, [(\1 + OAMA_X)]
-    inc a
-    ld [(\1 + OAMA_X)], a
-
-
+.done_move\@
 endm
 
 endc

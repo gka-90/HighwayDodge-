@@ -1,4 +1,10 @@
-; Add a file header comment to all code files except hardware.inc
+;
+; @file wram.inc
+; @author Goerge Gordon and Gideon Kobea
+; @date 11/20/2025
+; @brief all of our wram variables
+;
+
 if !def(WRAM_INC)
 def WRAM_INC equ 1
 
@@ -19,7 +25,6 @@ def WINDOW_STATE        rb 1
 def GAME_TIMER_LOWER    rb 1
 def GAME_TIMER_UPPER    rb 1
 def GAME_SCORE          rb 1
-def GAME_LEVEL          rb 1
 def LEVEL_INITIALIZED   rb 1
 def TIMER_FRAMES        rb 1
 def TIMER_SECONDS       rb 1

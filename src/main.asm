@@ -2,19 +2,25 @@
 ; @file enemy.asm
 ; @author Goerge Gordon and Gideon Kobea
 ; @collaborators
-; @date 11/06/2025
+; @date 11/20/2025
 ;
 
 include "src/hardware.inc"
 include "src/joypad.inc"
 include "src/utils.inc"
 include "src/enemies.inc"
-;include "src/level_1.asm"
-;include "src/level_2.asm"
-;include "src/level_3.asm"
-;include "src/pre_game.asm"
-;include "src/graphics.asm"
-;include "src/endscreen.asm"
+include "src/graphics.asm"
+include "src/window.asm"
+include "src/player.asm"
+include "src/pre_game.asm"
+include "src/timer.asm"
+include "src/level_1.asm"
+include "src/level_2.asm"
+include "src/level_3.asm"
+include "src/final_level.asm"
+include "src/endscreen.asm"
+
+
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
@@ -35,7 +41,6 @@ main:
         call pre_game
         call level_1
         call level_2
-        ;call level_3
-        ;call final_level
-        call game_over
+        call level_3
+        call final_level
     jr .game_loop

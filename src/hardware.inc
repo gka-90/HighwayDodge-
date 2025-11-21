@@ -930,6 +930,7 @@ DEF OAMA_Y              RB  1   ; y pos plus 16
 DEF OAMA_X              RB  1   ; x pos plus 8
 DEF OAMA_TILEID         RB  1   ; tile id
 DEF OAMA_FLAGS          RB  1   ; flags (see below)
+
 DEF sizeof_OAM_ATTRS    RB  0
 
 DEF OAM_Y_OFS EQU 16 ; add this to a screen-relative Y position to get an OAM Y position
@@ -944,7 +945,10 @@ DEF OAMF_XFLIP      EQU %00100000 ; X flip
 DEF OAMF_PAL0       EQU %00000000 ; Palette number; 0,1 (DMG)
 DEF OAMF_PAL1       EQU %00010000 ; Palette number; 0,1 (DMG)
 DEF OAMF_BANK0      EQU %00000000 ; Bank number; 0,1 (GBC)
-DEF OAMF_BANK1      EQU %00001000 ; Bank number; 0,1 (GBC)
+DEF OAMF_BANK1          EQU %00001000 ; Bank number; 0,1 (GBC)
+DEF OAMF_DIRECTION_LEFT EQU %00000100 
+DEF OAMF_DIRECTION_RIGHT EQU %00000000
+
 
 DEF OAMF_PALMASK    EQU %00000111 ; Palette (GBC)
 
@@ -953,6 +957,7 @@ DEF OAMB_YFLIP      EQU 6 ; Y flip
 DEF OAMB_XFLIP      EQU 5 ; X flip
 DEF OAMB_PAL1       EQU 4 ; Palette number; 0,1 (DMG)
 DEF OAMB_BANK1      EQU 3 ; Bank number; 0,1 (GBC)
+DEF OAMB_DIRECTION  EQU 2 ; Direction: 
 
 
 ;*
